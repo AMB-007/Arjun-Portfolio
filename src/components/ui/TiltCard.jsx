@@ -1,68 +1,54 @@
 import React, { useRef, useState, useEffect } from "react";
 
+/**
+ * Gentle pointer-only 3D tilt wrapper (max 4 degrees, disabled on touch or reduced motion).
+ */
 export function TiltCard({
   children,
   className = "",
-  maxTilt = 5, // Max 5 degrees perspective tilt
-  glareOpacity = 0.12,
+  maxTilt = 4,
   ...props
 }) {
   const cardRef = useRef(null);
   const [transform, setTransform] = useState("");
-  const [glarePosition, setGlarePosition] = useState({ x: 50, y: 50 });
   const [isHovered, setIsHovered] = useState(false);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [disabled, setDisabled] = useState(true);
 
   useEffect(() => {
-    // Detect touch / coarse pointer devices
-    if (typeof window !== "undefined") {
-      const isTouch = window.matchMedia("(hover: none)").matches || "ontouchstart" in window;
-      setIsTouchDevice(isTouch);
-    }
+    if (typeof window === "undefined") return;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setDisabled(!finePointer || reduced);
   }, []);
 
   const handleMouseMove = (e) => {
-    if (isTouchDevice || !cardRef.current) return;
+    if (disabled || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
+    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -maxTilt;
+    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * maxTilt;
 
-    const rotateX = ((y - centerY) / centerY) * -maxTilt;
-    const rotateY = ((x - centerX) / centerX) * maxTilt;
-
-    setTransform(`perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`);
-    setGlarePosition({
-      x: (x / rect.width) * 100,
-      y: (y / rect.height) * 100,
-    });
-  };
-
-  const handleMouseEnter = () => {
-    if (!isTouchDevice) setIsHovered(true);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    setTransform("perspective(1000px) rotateX(0deg) rotateY(0deg)");
+    setTransform(`perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`);
   };
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden transition-all duration-200 ease-out ${className}`}
+      onMouseEnter={() => !disabled && setIsHovered(true)}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        setTransform("");
+      }}
+      className={`transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${className}`}
       style={{
-        transform: isHovered && !isTouchDevice ? transform : "none",
-        transformStyle: "preserve-3d",
+        transform: isHovered && !disabled ? transform : undefined,
       }}
       {...props}
     >
-      <div className="relative z-10 w-full h-full">{children}</div>
+      {children}
     </div>
   );
 }

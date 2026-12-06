@@ -11,7 +11,7 @@ export class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.warn("Portfolio rendered through safe boundary:", error, errorInfo);
+    console.warn("UI ErrorBoundary caught an error:", error, errorInfo);
   }
 
   render() {
@@ -20,21 +20,22 @@ export class ErrorBoundary extends React.Component {
         return this.props.fallback;
       }
       return (
-        <div className="min-h-[40vh] flex flex-col items-center justify-center p-8 text-center bg-[var(--surface)] border border-[var(--border)] rounded-2xl m-4">
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--primary-accent)] mb-2">
+        <div className="min-h-[45vh] flex flex-col items-center justify-center p-8 text-center bg-[var(--surface)] border border-[var(--border)] rounded-[20px] m-6">
+          <p className="font-mono text-xs text-[var(--highlight-text)] mb-2">
             Display Recovery
           </p>
-          <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] mb-3">
-            Portfolio View Restored
+          <h2 className="font-display text-2xl font-medium text-[var(--text)] mb-3">
+            Section safely recovered
           </h2>
-          <p className="text-sm text-[var(--text-secondary)] max-w-md mb-4">
-            A rendering exception occurred in an isolated component. The rest of the portfolio remains fully active.
+          <p className="text-sm text-[var(--secondary)] max-w-md mb-5">
+            A component encountered an unexpected state. Reloading restores the full notebook layout.
           </p>
           <button
-            onClick={() => this.setState({ hasError: false, error: null })}
-            className="px-4 py-2 rounded-lg bg-[var(--primary-accent)] text-[var(--accent-contrast)] text-xs font-mono font-medium hover:opacity-90 transition-opacity"
+            type="button"
+            onClick={() => window.location.reload()}
+            className="btn-primary text-xs"
           >
-            Reload Section
+            Reload page
           </button>
         </div>
       );
@@ -42,3 +43,5 @@ export class ErrorBoundary extends React.Component {
     return this.props.children;
   }
 }
+
+export default ErrorBoundary;

@@ -2,402 +2,276 @@ import { PROJECTS_DATA, FEATURED_PROJECTS, MORE_WORK_PROJECTS } from "./projects
 
 export const PERSONAL_INFO = {
   name: "Arjun M Babu",
-  role: "Full-Stack Developer | Data Science | Machine Learning | AI",
-  eyebrow: "FULL-STACK DEVELOPER / AI & DATA",
-  headline: "Building practical software while expanding into Data Science, Machine Learning and AI.",
-  headlineAlt: "FULL-STACK DEVELOPMENT • DATA SCIENCE • AI",
-  supportingParagraph:
-    "Building practical software applications with Python, React, JavaScript, and SQL while expanding into Data Science, Machine Learning, and AI.",
-  bio: "I am Arjun M Babu, a Full-Stack Developer skilled in Python, React, JavaScript, and SQL, expanding into Data Science, Machine Learning, and AI. I build practical software applications and intelligent systems.",
-  currentlyLearning: "Python Data Science ML-AI & Power BI @ Luminar Technolab",
-  aboutNarrative: [
-    "I am a Computer Science Engineering graduate from Toc H Institute of Science and Technology (Completed), focused on full-stack web development and building practical software systems while actively expanding into Data Science, Machine Learning, and AI.",
-    "My hands-on engineering spans full-stack web applications, relational schemas (MySQL), and applied machine learning pipelines—including an adaptive Career Guidance Engine with XGBoost and SHAP explainability, real-time WebShield security telemetry with Random Forest triage, and role-based assessment platforms.",
-    "Currently pursuing intensive professional training in Python Data Science, Machine Learning, AI, and Power BI at Luminar Technolab (6 Months, Currently Pursuing), continuously strengthening capabilities in end-to-end data systems and cloud deployment on AWS.",
+  brandMark: "Arjun.",
+  footerWordmark: "arjun",
+  role: "Computer Science Engineer | Data Scientist | Machine Learning & Deep Learning | Python · SQL · Power BI",
+  shortRole: "Data Scientist | Machine Learning & Analytics",
+  statusChip: "Data Science Intern, Luminar Technolab · 2026",
+  headlineLead: "A little",
+  headlineEmphasis: "about me",
+  supportingSentence:
+    "B.Tech CSE graduate (Toc H Institute, 2022–2026) and Data Science Intern at Luminar Technolab turning raw datasets into clear, explainable ML decisions.",
+  aboutParagraphs: [
+    "I am a Computer Science and Engineering graduate (Toc H Institute, 2022–2026) and Data Science Intern at Luminar Technolab focused on exploratory data analysis, SQL modeling, Power BI reporting, and supervised machine learning.",
+    "Across academic and applied builds, I design reproducible feature pipelines, evaluate tree ensembles with SHAP attribution, and wrap predictive models behind lightweight Python APIs for practical inspection.",
   ],
-  panelInfo: {
-    focus: "Full-Stack Development",
-    exploring: "Data Science / ML / AI",
-    education: "B.Tech Computer Science and Engineering",
-    current: "Professional Training (Luminar Technolab)",
-  },
+  supportingStackNote: "Also used in projects: Flask, HTML/CSS/JavaScript, MySQL (model serving & schemas).",
+  facts: [
+    { label: "Education", value: "B.Tech CSE, Toc H Institute (2022–2026)" },
+    { label: "Focus areas", value: "EDA, SQL, Power BI & Explainable ML" },
+    { label: "Location", value: "Kochi, Kerala, India" },
+    { label: "Current role", value: "Data Science Intern, Luminar Technolab" },
+  ],
+  whatIDo: [
+    "Data Analysis & Visualization",
+    "Machine Learning & Explainability",
+    "Model Deployment",
+  ],
   siteUrl: "https://arjun-m-babu.vercel.app",
   github: "https://github.com/AMB-007",
   githubUsername: "AMB-007",
   linkedin: "https://www.linkedin.com/in/arjun-m-babu",
   email: "arjunmbabu.ds@gmail.com",
-  phone: "6235689805",
-  location: "Kerala, India",
-  availableFor: "Full-Stack Developer, Data Science & Machine Learning Roles",
+  phone: "+91 6235689805",
+  location: "Kochi, Kerala",
+  availableFor: "Open to Data Scientist, Machine Learning & Analytics roles, collaborations and interesting problems.",
   resumePath: "/resume.html",
-  stats: [
-    { label: "Public Repositories", value: 6, suffix: "+" },
-    { label: "Core Competencies", value: 18, suffix: "+" },
-    { label: "Models & Ensembles", value: 12, suffix: "+" },
-    { label: "Years Engineering", value: 3, suffix: "+" },
-  ],
 };
 
-export const CAPABILITIES_DATA = [
+// Hero colored-dot tech pills matching the video's pill strip using Arjun's actual primary stack
+export const HERO_PILLS = [
+  { name: "Python", color: "#3776AB" },
+  { name: "SQL", color: "#DF1B24" },
+  { name: "Power BI", color: "#EAB308" },
+  { name: "Scikit-learn", color: "#F97316" },
+  { name: "XGBoost & SHAP", color: "#10B981" },
+  { name: "TensorFlow", color: "#8B5CF6" },
+];
+
+// 4 connected Expertise cards (02 highlighted in signature crimson red, matching the video)
+export const EXPERTISE_CARDS = [
   {
-    num: "01",
-    title: "Full-Stack Applications",
-    description: "Designing end-to-end web architectures with modern frontend frameworks, responsive user interfaces, and clean component state management.",
-    technologies: ["React", "JavaScript (ES6+)", "HTML5 / CSS3", "Tailwind CSS", "Responsive UI", "DOM APIs"],
-    accentColor: "var(--primary-accent)",
-    appliedProjects: ["Task Management App", "ChRoMALaB"],
+    number: "01",
+    title: "Machine Learning & SHAP",
+    description:
+      "90.6% accuracy career guidance ensemble (XGBoost, CatBoost, LightGBM, RF) with local SHAP TreeExplainer attributions.",
+    highlighted: false,
+    iconType: "none",
   },
   {
-    num: "02",
-    title: "Backend & APIs",
-    description: "Engineering resilient RESTful endpoints, relational database schemas, transaction-safe query layers, and structured server logic.",
-    technologies: ["Python", "Flask", "Node.js", "Express", "MySQL 8.x", "REST APIs", "Relational DDL"],
-    accentColor: "var(--technical-accent)",
-    appliedProjects: ["Quiz App Server", "Rock Identification API", "WebShield Ingest"],
+    number: "02",
+    title: "Python & Deep Learning",
+    description:
+      "End-to-end pipelines spanning Pandas, NumPy, TensorFlow CNNs (94.8% specimen confidence), and Flask model serving.",
+    highlighted: true,
+    iconType: "none",
   },
   {
-    num: "03",
-    title: "Data Science & Machine Learning",
-    description: "Developing automated ML pipelines, multi-model soft voting ensembles, local explainability attributions, and business intelligence dashboards.",
-    technologies: ["Python", "Scikit-learn", "XGBoost", "CatBoost", "LightGBM", "SHAP", "Power BI", "Pandas", "EDA"],
-    accentColor: "var(--data-accent)",
-    appliedProjects: ["Career Recommendation (90.6% Acc)", "WebShield SecOps", "Luminar Training"],
+    number: "03",
+    title: "SQL & Relational Systems",
+    description:
+      "19-table normalized MySQL schemas, assessment engines, and sub-50ms server-side aggregate reporting queries.",
+    highlighted: false,
+    iconType: "none",
   },
   {
-    num: "04",
-    title: "Interactive Applications",
-    description: "Creating mathematically grounded simulation engines, computer vision preprocessing routines, and interactive web workspaces.",
-    technologies: ["Three.js", "Canvas API", "OpenCV", "Tensor Math", "WCAG 2.1 Math Engine", "Mathematical Logic"],
-    accentColor: "var(--warm-highlight)",
-    appliedProjects: ["Rock Identification CNN", "WeatherVista Globe", "ChRoMALaB"],
+    number: "04",
+    title: "Power BI & Analytics",
+    description:
+      "Interactive BI dashboards, DAX measures, Power Query ETL, and exploratory profiling with Matplotlib & Seaborn.",
+    highlighted: false,
+    iconType: "terminal",
   },
 ];
 
-export const FOCUS_AREAS = [
+// Verified quantitative outcomes exclusively from existing project metrics
+export const PROOF_METRICS = [
   {
-    id: "machine-learning",
-    title: "Machine Learning & Predictive Modeling",
-    subtitle: "Supervised & Unsupervised Learning",
-    description:
-      "Developing classification and regression pipelines, hyperparameter tuning, multi-model ensemble architectures (XGBoost, CatBoost, LightGBM, Random Forest), and model explainability using SHAP.",
-    icon: "Cpu",
-    tags: ["Scikit-learn", "XGBoost", "CatBoost", "Random Forest", "SHAP"],
+    id: "career-accuracy",
+    value: 90.6,
+    decimals: 1,
+    suffix: "%",
+    label: "Career Recommendation Ensemble accuracy",
+    detail: "96.4% top-3 accuracy across 25+ career clusters",
   },
   {
-    id: "deep-learning-cv",
-    title: "Deep Learning & Computer Vision",
-    subtitle: "Neural Networks & Tensor Pipelines",
-    description:
-      "Engineering convolutional neural networks (CNNs) for multi-class image classification, tensor preprocessing routines, image normalization, and OpenCV computer vision workflows.",
-    icon: "Layers",
-    tags: ["TensorFlow", "PyTorch", "CNN", "OpenCV", "Image Classification"],
+    id: "rock-confidence",
+    value: 94.8,
+    decimals: 1,
+    suffix: "%",
+    label: "Rock Specimen CNN confidence",
+    detail: "13 geological classes (90.4% overall test accuracy)",
   },
   {
-    id: "data-analysis-stats",
-    title: "Data Analysis & Statistics",
-    subtitle: "EDA & Feature Engineering",
-    description:
-      "Conducting exploratory data analysis (EDA), missing value treatment, outlier detection, statistical hypothesis evaluation, feature normalization, and SQL data extraction.",
-    icon: "Database",
-    tags: ["Python", "SQL", "Pandas", "NumPy", "Statistics", "EDA"],
-  },
-  {
-    id: "business-intelligence",
-    title: "Data Visualization & Business Intelligence",
-    subtitle: "Dashboards & Analytical Modeling",
-    description:
-      "Designing interactive Power BI dashboards, authoring DAX measures, star schema relational modeling, and building high-contrast exploratory visual summaries using Matplotlib and Seaborn.",
-    icon: "BarChart3",
-    tags: ["Power BI", "DAX", "Power Query", "Matplotlib", "Seaborn"],
+    id: "webshield-triage",
+    value: 95.2,
+    decimals: 1,
+    suffix: "%",
+    label: "WebShield threat triage accuracy",
+    detail: "Random Forest classifier across 4 severity tiers",
   },
 ];
 
-// VERIFIED TECHNICAL SKILLS MATRIX (7 Editorial Categories)
+// 4 aligned capability/skill boxes with real per-skill project attribution
 export const SKILL_GROUPS = [
   {
-    id: "programming-languages",
-    title: "Programming Languages",
-    description: "Core languages for application logic, numerical computing, and data extraction.",
-    skills: ["Python", "JavaScript", "SQL", "Dart", "C / C++"],
-    appliedIn: "Career Recommendation System, WebShield, WeatherVista, Task Management",
+    id: "programming-data",
+    title: "Programming & Data",
+    skills: [
+      { name: "Python", usedIn: "Career Recommendation, Rock CNN, WebShield, WeatherVista" },
+      { name: "SQL", usedIn: "Career Recommendation (19-table MySQL), Assessment Engine, Time Tracker DB" },
+      { name: "Pandas", usedIn: "Career Recommendation feature pipeline, WebShield log parsing, Luminar EDA" },
+      { name: "NumPy", usedIn: "72-D vector normalization, Rock 64×64 tensor preprocessing, WebShield vectors" },
+    ],
   },
   {
-    id: "frontend-development",
-    title: "Frontend Development",
-    description: "Building responsive, accessible, high-performance user interfaces.",
-    skills: ["React", "HTML5", "CSS3", "Tailwind CSS", "Responsive Design", "DOM APIs"],
-    appliedIn: "Task Management App, ChRoMALaB, Portfolio Architecture",
-  },
-  {
-    id: "backend-development",
-    title: "Backend Development",
-    description: "Architecting REST services, server routing, and state persistence.",
-    skills: ["Flask", "Node.js", "Express", "REST APIs", "Flask-SQLAlchemy", "PyMySQL"],
-    appliedIn: "Quiz App Backend, Rock Identification API, WebShield Telemetry Ingest",
-  },
-  {
-    id: "databases",
-    title: "Databases",
-    description: "Relational schema engineering, transactional data persistence, and indexing.",
-    skills: ["MySQL 8.x", "Relational DDL / DML", "Star Schema Modeling", "Query Optimization"],
-    appliedIn: "Quiz App (19-table schema), Task Management DB, Career System Roadmaps",
-  },
-  {
-    id: "data-science",
-    title: "Data Science",
-    description: "Tabular array manipulation, exploratory audits, and business intelligence dashboards.",
-    skills: ["Pandas", "NumPy", "Exploratory Data Analysis (EDA)", "Statistical Analysis", "Matplotlib", "Seaborn", "Microsoft Power BI"],
-    appliedIn: "Luminar Data Science Training, WeatherVista Telemetry, Analytics Dashboards",
-  },
-  {
-    id: "machine-learning-ai",
+    id: "machine-learning",
     title: "Machine Learning & AI",
-    description: "Supervised classification, ensemble learning, neural vision, and explainability.",
-    skills: ["Scikit-learn", "XGBoost", "CatBoost", "LightGBM", "Random Forest", "CNNs", "SHAP Explainability", "Model Evaluation"],
-    appliedIn: "Career Guidance ML (90.6% Acc), WebShield Threat Triage, Rock Specimen CNN",
-  },
-  {
-    id: "tools-platforms",
-    title: "Tools & Platforms",
-    description: "Cloud computing, developer workflows, and API testing instrumentation.",
-    skills: ["Git", "GitHub", "AWS (EC2 / S3)", "Postman", "Linux", "VS Code"],
-    appliedIn: "Continuous Version Control, AWS Cloud Deployment, API Verification",
-  },
-];
-
-// CURRENTLY LEARNING ROADMAP DATA (Luminar Technolab — 6 Months)
-export const CURRENT_LEARNING_INFO = {
-  courseTitle: "Python Data Science ML-AI & Power BI",
-  institution: "Luminar Technolab",
-  duration: "6 Months",
-  status: "Currently Pursuing",
-  startDate: "2026",
-  overview:
-    "An intensive 6-month specialized program covering end-to-end data pipelines: from foundational Python scripting and relational database queries to advanced machine learning ensembles, deep learning vision models, cloud computing on AWS, and executive business intelligence dashboards.",
-  modules: [
-    {
-      id: "python-sql",
-      number: "01",
-      title: "Python & SQL Foundations",
-      status: "In Progress / Active",
-      topics: [
-        "Core Python scripting, control structures, functions & lambda operations",
-        "Object-Oriented Programming (OOP), modular architecture & error handling",
-        "Relational Database Management with MySQL (DDL, DML, JOINS, Subqueries)",
-        "Database integration with Python via PyMySQL and SQLAlchemy",
-      ],
-      deliverable: "Relational query benchmarks & automated data extraction scripts",
-    },
-    {
-      id: "data-science",
-      number: "02",
-      title: "Data Science & Tabular Analytics",
-      status: "In Progress / Active",
-      topics: [
-        "Vectorized array computing with NumPy (slicing, indexing, matrix math)",
-        "DataFrame manipulation with Pandas (filtering, groupby, pivot tables, merges)",
-        "Data cleaning, missing value imputation & 3-sigma outlier treatments",
-        "Exploratory Data Analysis (EDA) & statistical hypothesis testing",
-      ],
-      deliverable: "Automated exploratory data analysis reports & statistical profiles",
-    },
-    {
-      id: "machine-learning",
-      number: "03",
-      title: "Machine Learning & Ensemble Pipelines",
-      status: "Scheduled / Curriculum",
-      topics: [
-        "Supervised learning: Linear/Logistic Regression, Decision Trees, KNN, Naive Bayes",
-        "Ensemble algorithms: Random Forest, XGBoost, CatBoost, LightGBM",
-        "Model evaluation: Confusion Matrix, Precision, Recall, F1-Score, ROC-AUC",
-        "Hyperparameter tuning (GridSearchCV, RandomizedSearchCV) & K-Fold cross-validation",
-        "Feature importance & explainability with SHAP (SHapley Additive exPlanations)",
-      ],
-      deliverable: "Multi-model predictive ensemble with local explainability rationales",
-    },
-    {
-      id: "deep-learning-ai",
-      number: "04",
-      title: "Deep Learning & Artificial Intelligence",
-      status: "Scheduled / Curriculum",
-      topics: [
-        "Artificial Neural Networks (ANNs), activation functions & backpropagation",
-        "Convolutional Neural Networks (CNNs) for multi-class image classification",
-        "Tensor preprocessing, image normalization & OpenCV computer vision routines",
-        "Introduction to Natural Language Processing (NLP) & Generative AI fundamentals",
-      ],
-      deliverable: "Trained convolutional computer vision model & classification pipeline",
-    },
-    {
-      id: "aws-cloud",
-      number: "05",
-      title: "AWS & Cloud Infrastructure",
-      status: "Scheduled / Curriculum",
-      topics: [
-        "Cloud computing architecture fundamentals & shared responsibility model",
-        "Amazon EC2 virtual server provisioning, security groups & SSH deployment",
-        "Amazon S3 object storage for model weights, artifacts & datasets",
-        "Deploying microservice endpoints and persistent backend routines to cloud instances",
-      ],
-      deliverable: "Cloud-hosted REST inference service with secure S3 asset storage",
-    },
-    {
-      id: "power-bi",
-      number: "06",
-      title: "Microsoft Power BI & Business Intelligence",
-      status: "Scheduled / Curriculum",
-      topics: [
-        "Connecting multi-source data: SQL databases, Excel, CSV & web endpoints",
-        "Power Query ETL transformations, data cleaning & schema normalization",
-        "Relational data modeling, star schema design & 1-to-many relationship cardinality",
-        "Authoring advanced DAX measures, calculated columns & time-intelligence formulas",
-        "Designing interactive analytical dashboards with drill-downs and cross-filtering",
-      ],
-      deliverable: "Executive business intelligence dashboard with interactive KPI cards",
-    },
-  ],
-};
-
-// Single Source of Truth Re-Export
-export const PROJECTS = PROJECTS_DATA;
-export { FEATURED_PROJECTS, MORE_WORK_PROJECTS };
-
-// EDUCATION (Directly Mapped from Resume)
-export const EDUCATION = [
-  {
-    degree: "B.Tech in Computer Science and Engineering",
-    institution: "Toc H Institute of Science and Technology",
-    period: "2022 — 2026",
-    location: "Kerala, India",
-    highlights: [
-      "Rigorous engineering coursework: Data Structures, Algorithms, Relational Database Management Systems (MySQL), Operating Systems, Software Engineering, and Applied Mathematics.",
-      "Engineered machine learning pipelines, predictive guidance models, and cybersecurity telemetry dashboards using Python, Scikit-learn, Flask, and SQL.",
-      "Active participant in technical student engineering initiatives and community service programs.",
+    skills: [
+      { name: "Scikit-learn", usedIn: "WebShield Random Forest & Career Recommendation cross-validation" },
+      { name: "XGBoost", usedIn: "Career Recommendation Ensemble (35% soft-voting weight)" },
+      { name: "LightGBM", usedIn: "Career Recommendation Ensemble (20% soft-voting weight)" },
+      { name: "CatBoost", usedIn: "Career Recommendation Ensemble (30% soft-voting weight)" },
+      { name: "Random Forest", usedIn: "WebShield severity triage & Career ensemble benchmark" },
+      { name: "TensorFlow (CNN)", usedIn: "Rock Identification Studio 13-class geological vision model" },
+      { name: "SHAP", usedIn: "Career Recommendation TreeExplainer local feature attribution" },
     ],
   },
   {
-    degree: "Higher Secondary Education (Class XII)",
-    institution: "Higher Secondary Education",
-    period: "2020 — 2022",
-    location: "Kerala, India",
-    highlights: [
-      "Science stream coursework with core focus on Mathematics, Physics, Chemistry, and Computer Science.",
+    id: "visualization-bi",
+    title: "Visualization & BI",
+    skills: [
+      { name: "Power BI", usedIn: "Luminar Technolab BI training & analytical KPI reporting" },
+      { name: "DAX", usedIn: "Time-intelligence & calculated KPI measures at Luminar Technolab" },
+      { name: "Power Query", usedIn: "Multi-source SQL/CSV ETL normalization at Luminar Technolab" },
+      { name: "Matplotlib", usedIn: "Exploratory distribution & correlation audits in ML notebooks" },
+      { name: "Seaborn", usedIn: "Confusion matrices & bimodal feature analysis for Career Guidance EDA" },
     ],
   },
   {
-    degree: "Secondary Education (Class X)",
-    institution: "Bappuji English Medium School",
-    period: "2020",
-    location: "Kerala, India",
-    highlights: [
-      "Completed secondary education with strong foundations in Mathematics, Science, and Analytical Logic.",
+    id: "tools",
+    title: "Databases, Serving & Web",
+    skills: [
+      { name: "MySQL", usedIn: "Career Recommendation (19 tables), Assessment Engine, Time Tracker DB" },
+      { name: "Flask", usedIn: "Career Recommendation, Rock CNN inference & WebShield telemetry APIs" },
+      { name: "Git & GitHub", usedIn: "Version control & open-source documentation (@AMB-007)" },
+      { name: "AWS basics", usedIn: "Cloud compute (EC2) & object storage (S3) program at Luminar Technolab" },
+      { name: "JavaScript", usedIn: "ChRoMALaB, Lunar Ephemeris Dashboard & interactive reporting UIs" },
+      { name: "HTML & CSS", usedIn: "Aesthetix 60-hr Front End Web Dev & responsive project interfaces" },
     ],
   },
 ];
 
-// VERIFIED TRAINING & CERTIFICATIONS (Directly Mapped from Resume)
-export const COMPLETED_CERTIFICATIONS = [
+// Compact unified timeline merging experience, current program, education, certifications, and NSS
+export const EXPERIENCE_TIMELINE = [
   {
+    id: "ds-intern",
     title: "Data Science Intern",
     organization: "Luminar Technolab",
-    period: "2026",
-    hours: "Specialized Internship",
-    skills: ["Python", "SQL", "Power BI", "EDA", "Machine Learning", "Model Evaluation"],
+    period: "2026 — Present",
+    status: "Current role",
+    type: "Internship",
+    highlighted: false,
+    summary: "Applying Python, SQL, exploratory data analysis, predictive modeling, and Power BI workflows to structured analytical tasks.",
+    details: [
+      "Perform exploratory data cleaning, outlier checks, and summary profiling across tabular datasets with Pandas and NumPy.",
+      "Author relational SQL queries and interactive Power BI views to communicate trends and model evaluation outcomes.",
+    ],
   },
   {
+    id: "luminar-program",
+    title: "Python Data Science, ML-AI & Power BI Program",
+    organization: "Luminar Technolab",
+    period: "2026 · 6 Months",
+    status: "In progress",
+    type: "Training",
+    highlighted: false,
+    summary: "Intensive training covering Python, SQL, tabular EDA, supervised ML ensembles, CNNs, AWS basics, and Power BI DAX modeling.",
+    details: [
+      "Core modules span NumPy/Pandas statistical profiling, Scikit-learn/XGBoost ensembles, SHAP attribution, convolutional vision, AWS EC2/S3 deployment basics, and star-schema Power BI dashboards.",
+    ],
+  },
+  {
+    id: "btech-cse",
+    title: "B.Tech in Computer Science and Engineering",
+    organization: "Toc H Institute of Science and Technology",
+    period: "2022 — 2026",
+    status: "Completed",
+    type: "Degree",
+    highlighted: true,
+    summary: "Undergraduate engineering degree in Kerala, India centered on algorithms, relational databases, and applied machine learning.",
+    details: [
+      "Core coursework: Data Structures, Algorithms, Relational Database Management Systems (MySQL), Operating Systems, and Applied Mathematics.",
+      "Capstone work: Multi-tier Career Recommendation Ensemble with SHAP local explanations and 19-table MySQL schema.",
+    ],
+  },
+  {
+    id: "aesthetix-fe",
     title: "Front End Web Development — 60 Hours Training Program",
     organization: "Aesthetix Edu-Tech",
-    hours: "60 Hours",
     period: "2025",
-    skills: ["HTML5", "CSS3", "JavaScript", "DOM Manipulation", "Responsive Design"],
+    status: "60 Hours",
+    type: "Certification",
+    highlighted: false,
+    summary: "Accredited 60-hour program in HTML5, CSS3, JavaScript, DOM architecture, and responsive design fundamentals.",
+    details: [
+      "Completed practical assessments building accessible, responsive web layouts and interactive client-side components.",
+    ],
   },
   {
+    id: "genzee-flutter",
     title: "Flutter Internship Program",
     organization: "Genzee Technologies",
     period: "2024",
-    skills: ["Mobile UI", "Widget Architecture", "State Management", "REST APIs"],
+    status: "Completed",
+    type: "Internship",
+    highlighted: false,
+    summary: "Practical mobile interface internship covering Dart widget architecture, state handling, and REST endpoint consumption.",
+    details: [
+      "Built reusable mobile views and connected structured JSON REST services under guided code reviews.",
+    ],
   },
   {
+    id: "squadskills",
     title: "SquadSkills Industry Leadership Training Program",
     organization: "GooseBerry Media",
     period: "2024",
-    skills: ["Technical Leadership", "Team Collaboration", "Problem Solving", "Engineering Workflow"],
+    status: "Completed",
+    type: "Certification",
+    highlighted: false,
+    summary: "Structured engineering workshop on problem solving, team collaboration, and technical communication.",
+    details: [
+      "Practiced agile team problem decomposition and concise stakeholder presentation of engineering deliverables.",
+    ],
   },
-];
-
-// ACTIVITIES (Community & Open Source)
-export const ACTIVITIES = [
   {
+    id: "nss-volunteer",
     title: "National Service Scheme (NSS) Volunteer",
     organization: "Toc H Institute NSS Unit",
-    description:
-      "Participated in community health camps, environmental drives, and public awareness campaigns.",
-  },
-  {
-    title: "Open Source Machine Learning & Data Science Repositories",
-    organization: "GitHub (@AMB-007)",
-    description:
-      "Developing and publishing open-source projects across machine learning ensembles, computer vision CNNs, security telemetry analytics, and data services.",
-  },
-];
-
-// CORE ATTRIBUTES
-export const SOFT_SKILLS = [
-  "Analytical Problem Solving",
-  "Data-Driven Decision Making",
-  "Structured Methodologies",
-  "Technical Communication",
-  "Teamwork & Collaboration",
-];
-
-// 4-STEP SYSTEM ENGINEERING PROCESS
-export const PROCESS_STEPS = [
-  {
-    step: "01",
-    phase: "UNDERSTAND",
-    title: "Domain Problem & Guidance Objectives",
-    description:
-      "Deconstruct analytical challenges, define target response distributions, establish evaluation metrics, and formulate quantitative success criteria.",
-    deliverables: ["Problem Specification", "Metric Baselines", "Constraint Analysis"],
-  },
-  {
-    step: "02",
-    phase: "EXPLORE",
-    title: "Data Ingest, Auditing & Feature Engineering",
-    description:
-      "Ingest structured and unstructured telemetry, mitigate outliers, normalize multi-tier distributions, and engineer standardized high-dimensional feature vectors.",
-    deliverables: ["EDA Reports", "Feature Transformation", "Outlier Treatments"],
-  },
-  {
-    step: "03",
-    phase: "MODEL",
-    title: "Ensemble Architecture & Neural Tuning",
-    description:
-      "Train diverse estimators (XGBoost, CatBoost, LightGBM, CNNs), optimize hyperparameters via cross-validation, and extract transparent SHAP local explainability.",
-    deliverables: ["Model Evaluation", "SHAP Attribution", "Tensor Preprocessing"],
-  },
-  {
-    step: "04",
-    phase: "DELIVER",
-    title: "REST Ingestion, DB Schema & Dashboards",
-    description:
-      "Wrap inference routines in lightweight Flask microservices, persist transactional state in normalized MySQL tables, and publish executive Power BI dashboards.",
-    deliverables: ["Production REST API", "Relational Views", "Live Dashboards"],
+    period: "2022 — Present",
+    status: "Volunteering",
+    type: "Community",
+    highlighted: false,
+    summary: "Active volunteer supporting community health camps, environmental initiatives, and public outreach.",
+    details: [
+      "Coordinated campus drives, data collection logistics for outreach camps, and environmental sustainability events.",
+    ],
   },
 ];
 
-const portfolioData = {
+export const PRIOR_SCHOOLING =
+  "Prior schooling: Higher Secondary Education (Class XII, 2020–2022) · Secondary Education (Class X, Bappuji English Medium School, 2020) · Kerala, India";
+
+export const PROJECTS = PROJECTS_DATA;
+export { FEATURED_PROJECTS, MORE_WORK_PROJECTS };
+
+export default {
   personal: PERSONAL_INFO,
-  capabilities: CAPABILITIES_DATA,
-  learning: CURRENT_LEARNING_INFO,
-  focusAreas: FOCUS_AREAS,
+  heroPills: HERO_PILLS,
+  expertiseCards: EXPERTISE_CARDS,
+  proofMetrics: PROOF_METRICS,
   skillGroups: SKILL_GROUPS,
+  timeline: EXPERIENCE_TIMELINE,
+  priorSchooling: PRIOR_SCHOOLING,
   projects: PROJECTS,
-  processSteps: PROCESS_STEPS,
-  education: EDUCATION,
-  certifications: COMPLETED_CERTIFICATIONS,
-  activities: ACTIVITIES,
-  softSkills: SOFT_SKILLS,
 };
-
-export default portfolioData;

@@ -1,22 +1,67 @@
-import React, { useEffect, useState } from "react";
-import { X, ExternalLink, BarChart2, CheckCircle2, Code2, Layers, Cpu } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { X, ExternalLink } from "lucide-react";
+import { CASE_STUDIES } from "@/data/caseStudiesData";
+
+const TOC_ITEMS = [
+  { id: "cs-problem", label: "01. Problem" },
+  { id: "cs-approach", label: "02. Approach" },
+  { id: "cs-result", label: "03. Result" },
+];
 
 export function CaseStudyModal({ project, isOpen, onClose }) {
-  const [activeTab, setActiveTab] = useState("overview");
+  const scrollContainerRef = useRef(null);
+  const dialogRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const previousFocusRef = useRef(null);
+  const [activeToc, setActiveToc] = useState("cs-problem");
 
+  const study = project ? CASE_STUDIES[project.id] || {} : {};
+
+  // Keyboard Escape + Focus Trap + Scroll lock
   useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current = document.activeElement;
+    document.body.style.overflow = "hidden";
+    setTimeout(() => closeBtnRef.current?.focus(), 20);
+
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    }
+
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
+      if (previousFocusRef.current instanceof HTMLElement) {
+        previousFocusRef.current.focus();
+      }
     };
   }, [isOpen, onClose]);
+
+  const scrollToSection = (id) => {
+    setActiveToc(id);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   if (!isOpen || !project) return null;
 
@@ -24,214 +69,191 @@ export function CaseStudyModal({ project, isOpen, onClose }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm animate-editorial-fade"
+      aria-labelledby="case-study-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[var(--bg)]/80 backdrop-blur-sm animate-editorial-fade"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 md:p-10 shadow-2xl text-left"
+        ref={dialogRef}
+        className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-[20px] bg-[var(--surface)] border border-[var(--border)] overflow-hidden text-left"
+        style={{
+          boxShadow: "inset 0 1px 0 var(--inner-highlight), var(--shadow-elevated)",
+        }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          aria-label="Close modal"
-          className="absolute top-5 right-5 w-8 h-8 rounded-lg bg-[var(--surface-subtle)] hover:bg-[var(--border)] border border-[var(--border)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-        >
-          <X className="w-4 h-4" />
-        </button>
-
-        {/* Modal Header */}
-        <div className="pr-10 mb-6">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Case Study &bull; Technical Specification
-            </span>
-          </div>
-          <h3 id="modal-title" className="font-display text-2xl sm:text-3xl text-[var(--text-primary)] font-semibold leading-snug">
-            {project.title}
-          </h3>
-          <p className="text-xs font-mono text-[var(--text-secondary)] mt-1.5">
-            Key Metric: <span className="text-[var(--accent)] font-semibold">{project.keyMetric}</span> &bull; {project.keyMetricLabel}
-          </p>
-        </div>
-
-        {/* Tech Stack Chips */}
-        <div className="flex flex-wrap gap-1.5 mb-6 pb-6 border-b border-[var(--border)]">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-2.5 py-1 text-xs rounded-md bg-[var(--surface-subtle)] text-[var(--text-primary)] border border-[var(--border)] font-mono"
+        {/* Top Modal Header */}
+        <div className="px-6 py-5 sm:px-8 border-b border-[var(--border)] flex items-start justify-between gap-4 bg-[var(--surface)]">
+          <div>
+            <p className="text-xs font-mono text-[var(--highlight-text)] font-medium mb-1">
+              Case study · {project.number || study.projectNumber || "Project"}
+            </p>
+            <h3
+              id="case-study-title"
+              className="font-display text-2xl sm:text-3xl font-medium text-[var(--text)] leading-snug"
             >
-              {tag}
-            </span>
-          ))}
+              {study.title || project.title}
+            </h3>
+          </div>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close case study"
+            className="w-11 h-11 rounded-xl bg-[var(--subtle)] border border-[var(--border)] hover:border-[var(--border-accent)] flex items-center justify-center text-[var(--secondary)] hover:text-[var(--text)] transition-colors cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
-        {/* Section Navigation Tabs */}
-        <div className="flex items-center gap-2 mb-8 border-b border-[var(--border)] pb-2 overflow-x-auto">
-          {[
-            { id: "overview", label: "Overview & Problem", icon: Layers },
-            { id: "approach", label: "Architecture", icon: Cpu },
-            { id: "results", label: "Empirical Results", icon: BarChart2 },
-            ...(project.details?.code ? [{ id: "code", label: "Implementation", icon: Code2 }] : []),
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? "bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]"
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Tab Content Panels */}
-        <div className="space-y-6 text-sm text-[var(--text-secondary)] leading-relaxed">
-          {activeTab === "overview" && (
-            <div className="space-y-4 animate-editorial-fade">
-              <div>
-                <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-2">
-                  Problem Context
-                </h4>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {project.details?.overview?.problem || project.problem}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-2">
-                  Engineered Solution
-                </h4>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {project.details?.overview?.solution || project.summary}
-                </p>
-              </div>
-
-              {project.details?.overview?.dataset && (
-                <div className="p-4 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border)]">
-                  <span className="text-xs font-mono font-semibold text-[var(--accent)] block mb-1">
-                    Dataset &amp; Feature Space
-                  </span>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    {project.details.overview.dataset}
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-
-          {activeTab === "approach" && (
-            <div className="space-y-4 animate-editorial-fade">
-              <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-2">
-                Pipeline Stages
-              </h4>
-              {project.details?.architecture?.pipeline ? (
-                <div className="space-y-2.5">
-                  {project.details.architecture.pipeline.map((step, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3.5 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border)] flex items-start gap-3"
+        {/* Story Body with Sticky Mini TOC */}
+        <div
+          ref={scrollContainerRef}
+          className="flex-1 overflow-y-auto px-6 py-7 sm:px-8 sm:py-8"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            {/* Sticky Mini TOC */}
+            <aside className="md:col-span-4 md:sticky md:top-0 space-y-5">
+              <nav aria-label="Case study sections" className="space-y-1 border-b md:border-b-0 md:border-l border-[var(--border)] pb-4 md:pb-0 md:pl-4 flex md:block gap-4 overflow-x-auto">
+                <span className="hidden md:block text-xs font-mono text-[var(--muted)] mb-2">
+                  Contents
+                </span>
+                {TOC_ITEMS.map((item) => {
+                  const active = activeToc === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => scrollToSection(item.id)}
+                      className={`text-left text-xs font-mono py-1.5 whitespace-nowrap cursor-pointer transition-colors block ${
+                        active
+                          ? "text-[var(--highlight-text)] font-medium"
+                          : "text-[var(--secondary)] hover:text-[var(--text)]"
+                      }`}
                     >
-                      <span className="font-mono text-xs font-semibold text-[var(--accent)] shrink-0 pt-0.5">
-                        {step.step}
-                      </span>
-                      <div>
-                        <span className="text-xs font-semibold text-[var(--text-primary)] block">
-                          {step.title}
-                        </span>
-                        <span className="text-xs text-[var(--text-secondary)]">
-                          {step.desc}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p>{project.details?.overview?.solution}</p>
-              )}
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </nav>
 
-              {/* Special SHAP Feature Insight for Career Recommendation */}
-              {project.id === "career-recommendation" && (
-                <div className="mt-4 p-4 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border)] space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">
-                    <BarChart2 className="w-4 h-4" />
-                    <span>TreeExplainer Interpretability Protocol</span>
-                  </div>
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    Local SHAP attributions calculate directional contribution of cognitive dimensions.
-                    Mathematical Logic (+0.284) and Analytical Reasoning (+0.241) decisively separated software engineering pathways from non-technical careers.
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-
-          {activeTab === "results" && (
-            <div className="space-y-5 animate-editorial-fade">
-              <div>
-                <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-2">
-                  Empirical Findings
-                </h4>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {project.details?.results?.findings || project.keyResult}
+              <div className="p-4 rounded-xl bg-[var(--subtle)]/70 border border-[var(--border)] space-y-2">
+                <p className="text-xs font-mono text-[var(--muted)]">Headline result</p>
+                <p className="font-display text-2xl font-medium text-[var(--highlight)]">
+                  {project.bigResult}
+                </p>
+                <p className="text-xs text-[var(--secondary)] leading-relaxed">
+                  {project.bigResultLabel}
                 </p>
               </div>
+            </aside>
 
-              {project.details?.results?.metrics && (
-                <div>
-                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] mb-3">
-                    Telemetry &amp; Validation Metrics
-                  </h4>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    {project.details.results.metrics.map((m, i) => (
-                      <div key={i} className="p-3 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border)] text-center">
-                        <span className="block text-lg font-bold font-mono text-[var(--text-primary)]">{m.value}</span>
-                        <span className="block text-[11px] font-mono text-[var(--text-muted)] mt-0.5">{m.label}</span>
-                      </div>
-                    ))}
+            {/* Story Flow: Problem -> Approach -> Result */}
+            <div className="md:col-span-8 space-y-10 text-base text-[var(--secondary)] leading-[1.65]">
+              {/* 01. PROBLEM */}
+              <section id="cs-problem" className="space-y-3 scroll-mt-6">
+                <span className="text-xs font-mono text-[var(--highlight-text)] font-medium block">
+                  01. Problem
+                </span>
+                <h4 className="font-display text-2xl font-medium text-[var(--text)]">
+                  Context &amp; Analytical Objective
+                </h4>
+                <p>{study.problemStatement || project.problemLine}</p>
+                {study.objective && <p>{study.objective}</p>}
+                {study.datasetAndSource && (
+                  <div className="p-4 rounded-xl bg-[var(--subtle)]/60 border border-[var(--border)] text-sm">
+                    <span className="text-xs font-mono text-[var(--text)] font-medium block mb-1">
+                      Dataset &amp; Source
+                    </span>
+                    <p>{study.datasetAndSource}</p>
                   </div>
-                </div>
-              )}
-            </div>
-          )}
+                )}
+              </section>
 
-          {activeTab === "code" && project.details?.code && (
-            <div className="space-y-3 animate-editorial-fade">
-              <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
-                <span>Language: {project.details.code.language}</span>
-                <span>Core Algorithm</span>
-              </div>
-              <pre className="p-4 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border)] text-xs font-mono text-[var(--text-primary)] overflow-x-auto leading-relaxed">
-                <code>{project.details.code.snippet}</code>
-              </pre>
+              {/* 02. APPROACH */}
+              <section id="cs-approach" className="space-y-4 scroll-mt-6 pt-6 border-t border-[var(--border)]">
+                <span className="text-xs font-mono text-[var(--highlight-text)] font-medium block">
+                  02. Approach
+                </span>
+                <h4 className="font-display text-2xl font-medium text-[var(--text)]">
+                  Methodology &amp; Model Pipeline
+                </h4>
+                {study.dataPreprocessing && <p className="whitespace-pre-line">{study.dataPreprocessing}</p>}
+                {study.featureEngineering && <p>{study.featureEngineering}</p>}
+                {study.modelSelection && <p>{study.modelSelection}</p>}
+
+                {study.architecture?.flow && (
+                  <ol className="space-y-2.5 pt-2">
+                    {study.architecture.flow.map((step) => (
+                      <li
+                        key={step.label}
+                        className="p-3.5 rounded-xl bg-[var(--subtle)]/60 border border-[var(--border)] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2"
+                      >
+                        <div>
+                          <span className="text-xs font-mono text-[var(--highlight-text)] font-medium mr-2">
+                            {step.label}
+                          </span>
+                          <span className="text-sm text-[var(--text)]">{step.detail}</span>
+                        </div>
+                        <span className="text-xs font-mono text-[var(--muted)] shrink-0">
+                          {step.tech}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+
+                {study.codeSnippet && (
+                  <pre className="p-4 rounded-xl bg-[var(--subtle)] border border-[var(--border)] text-xs font-mono text-[var(--text)] overflow-x-auto leading-relaxed">
+                    <code>{study.codeSnippet}</code>
+                  </pre>
+                )}
+              </section>
+
+              {/* 03. RESULT */}
+              <section id="cs-result" className="space-y-4 scroll-mt-6 pt-6 border-t border-[var(--border)]">
+                <span className="text-xs font-mono text-[var(--highlight-text)] font-medium block">
+                  03. Result
+                </span>
+                <h4 className="font-display text-2xl font-medium text-[var(--text)]">
+                  Validation Metrics &amp; Takeaways
+                </h4>
+                <p>{study.results || project.tagline}</p>
+
+                {study.evaluationMetrics && (
+                  <div className="p-4 rounded-xl bg-[var(--subtle)]/60 border border-[var(--border)] text-xs font-mono text-[var(--text)] space-y-1.5">
+                    {study.evaluationMetrics.trainPerformance && <p>{study.evaluationMetrics.trainPerformance}</p>}
+                    {study.evaluationMetrics.validationPerformance && <p>{study.evaluationMetrics.validationPerformance}</p>}
+                    {study.evaluationMetrics.testPerformance && <p className="text-[var(--highlight-text)] font-medium">{study.evaluationMetrics.testPerformance}</p>}
+                  </div>
+                )}
+
+                {study.limitations && (
+                  <p className="text-sm text-[var(--muted)]">
+                    <strong className="text-[var(--secondary)] font-medium">Limitation: </strong>
+                    {study.limitations}
+                  </p>
+                )}
+              </section>
             </div>
-          )}
+          </div>
         </div>
 
-        {/* Modal Actions */}
-        <div className="mt-8 pt-6 border-t border-[var(--border)] flex items-center justify-between">
+        {/* Footer */}
+        <div className="px-6 py-4 sm:px-8 border-t border-[var(--border)] bg-[var(--subtle)]/50 flex flex-wrap items-center justify-between gap-3">
           <a
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--accent)] hover:opacity-80 transition-opacity"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent)] hover:text-[var(--accent-hover)] link-underline min-h-[44px]"
           >
-            <span>View code repository on GitHub</span>
+            <span>Inspect source repository on GitHub</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
+
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg bg-[var(--surface-subtle)] hover:bg-[var(--border)] text-xs font-mono font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="btn-secondary text-xs min-h-[40px] px-4 py-2"
           >
             Close
           </button>

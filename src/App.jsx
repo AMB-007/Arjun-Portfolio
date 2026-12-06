@@ -1,112 +1,89 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Capabilities } from "@/components/sections/Capabilities";
+import { Expertise } from "@/components/sections/Expertise";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
-import { LearningJourney } from "@/components/sections/LearningJourney";
 import { Experience } from "@/components/sections/Experience";
 import { Contact } from "@/components/sections/Contact";
-import { CommandMenu } from "@/components/ui/CommandMenu";
-import { SectionRail } from "@/components/ui/SectionRail";
-import { GitBranchVisual } from "@/components/ui/GitBranchVisual";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { useTheme } from "@/hooks/useTheme";
 
-const SECTION_IDS = [
-  "hero",
-  "about",
-  "capabilities",
-  "skills",
-  "projects",
-  "learning",
-  "education",
-  "contact",
-];
+const SECTION_IDS = ["about", "expertise", "stack", "work", "experience", "contact"];
+
+function NotFoundView() {
+  return (
+    <div className="min-h-screen flex items-center justify-center p-6 bg-[#F5F5F3] text-[#111111]">
+      <div className="bento-card max-w-md w-full p-8 space-y-4">
+        <p className="font-mono text-xs text-[#DF1B24] font-semibold">
+          Error 404 · Route not found
+        </p>
+        <h1 className="font-display text-3xl font-extrabold tracking-tight">
+          Page not found.
+        </h1>
+        <p className="text-sm text-[#666666] leading-relaxed">
+          The requested path does not exist. Return to the main portfolio or open
+          the printable resume.
+        </p>
+        <div className="flex flex-wrap gap-3 pt-2">
+          <a href="/" className="btn-primary text-xs">
+            Return to portfolio
+          </a>
+          <a href="/resume.html" className="btn-secondary text-xs">
+            Open resume
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function App() {
+  const pathname = typeof window !== "undefined" ? window.location.pathname : "/";
   const activeSection = useActiveSection(SECTION_IDS, 120);
-  const {
-    theme,
-    isDark,
-    toggleTheme,
-    is3DEnabled,
-    toggle3D,
-    enable3DFlag,
-  } = useTheme();
 
-  const [commandMenuOpen, setCommandMenuOpen] = useState(false);
-
-  // Global Ctrl+K / Cmd+K listener to open Command Menu
+  // Redirect clean /resume route cleanly in SPA servers without cleanUrls
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setCommandMenuOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    if (pathname === "/resume" || pathname === "/resume/") {
+      window.location.replace("/resume.html");
+    }
+  }, [pathname]);
+
+  if (
+    pathname !== "/" &&
+    pathname !== "/index.html" &&
+    pathname !== "/resume" &&
+    pathname !== "/resume/"
+  ) {
+    return <NotFoundView />;
+  }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text-primary)] antialiased transition-colors selection:bg-[var(--primary-accent)] selection:text-[var(--accent-contrast)] relative">
-      {/* Subtle Background Telemetry & Git Branch Detail (low opacity, 2-5%) */}
-      <GitBranchVisual />
-
-      {/* Skip to Main Content Link (Accessibility) */}
+    <div className="min-h-screen flex flex-col bg-[#F5F5F3] text-[#111111] antialiased relative">
+      {/* Accessibility Skip Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-50 px-4 py-2 bg-[var(--primary-accent)] text-[var(--accent-contrast)] rounded-md text-xs font-mono font-medium shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 z-50 px-4 py-2 bg-[#111111] text-white rounded-full text-xs font-mono font-medium shadow-lg"
       >
         Skip to main content
       </a>
 
-      {/* Minimal Professional Navigation */}
-      <Navbar
-        activeSection={activeSection}
-        isDark={isDark}
-        onToggleTheme={toggleTheme}
-        onOpenCommandMenu={() => setCommandMenuOpen(true)}
-      />
-
-      {/* Section Indicator Rail on Wide Screens (2xl) */}
-      <SectionRail activeSection={activeSection} />
+      {/* Sticky Video-Matched Navbar */}
+      <Navbar activeSection={activeSection} />
 
       {/* Main Content Sections */}
-      <main id="main-content" tabIndex="-1" className="flex-1 outline-none relative z-10">
+      <main id="main-content" tabIndex="-1" className="flex-1 outline-none">
         <ErrorBoundary>
-          <Hero
-            isDark={isDark}
-            is3DEnabled={is3DEnabled}
-            onPerformanceDrop={() => toggle3D(false)}
-          />
-          <About />
-          <Capabilities />
+          <Hero />
+          <Expertise />
           <Skills />
           <Projects />
-          <LearningJourney />
           <Experience />
-          <Contact />
         </ErrorBoundary>
       </main>
 
-      {/* Minimal Editorial Footer */}
-      <Footer />
-
-      {/* Accessible Command Palette (Cmd+K) */}
-      <CommandMenu
-        isOpen={commandMenuOpen}
-        onClose={() => setCommandMenuOpen(false)}
-        isDark={isDark}
-        onToggleTheme={toggleTheme}
-        is3DEnabled={is3DEnabled}
-        onToggle3D={toggle3D}
-        enable3DFlag={enable3DFlag}
-      />
+      {/* Dark Contact + Floating Red Card + Giant "arjun" Wordmark Footer */}
+      <Contact />
     </div>
   );
 }

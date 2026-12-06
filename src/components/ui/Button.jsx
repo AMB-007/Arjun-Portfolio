@@ -29,9 +29,9 @@ export function Button({
     primary: "btn-primary",
     secondary: "btn-secondary",
     outline:
-      "bg-transparent text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--surface-subtle)]/50",
+      "bg-transparent text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--subtle)]/50",
     ghost:
-      "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]",
+      "bg-transparent text-[var(--secondary)] hover:text-[var(--text)] hover:bg-[var(--subtle)]",
   };
 
   const combinedClasses = cn(

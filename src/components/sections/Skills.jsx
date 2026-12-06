@@ -2,89 +2,113 @@ import React, { useState } from "react";
 import { SKILL_GROUPS } from "@/data/portfolioData";
 
 export function Skills() {
-  const [activeGroupIndex, setActiveGroupIndex] = useState(null);
+  const [activeSkill, setActiveSkill] = useState({
+    groupId: null,
+    name: null,
+    usedIn: null,
+  });
 
   return (
-    <section id="skills" className="py-24 md:py-32 border-b border-[var(--border)] bg-[var(--bg)]">
+    <section
+      id="stack"
+      className="py-20 sm:py-24 bg-[#F5F5F3] border-t border-black/[0.06]"
+    >
       <div className="site-container">
-        {/* Numbered Section Header Bar (02 / SKILLS) */}
-        <div className="flex items-center gap-4 mb-12 sm:mb-16">
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--primary-accent)]">
-            02 / SKILLS
-          </span>
-          <div className="flex-1 h-px bg-[var(--border)]" />
-        </div>
-
-        {/* Section Heading */}
-        <div className="max-w-3xl mb-14 sm:mb-16">
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--text-primary)] font-normal tracking-tight leading-snug">
-            Technical skills &amp;{" "}
-            <span className="italic font-serif marker-underline">
-              verified competencies.
-            </span>
-          </h2>
-          <p className="mt-3.5 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed font-sans">
-            Seven disciplined categories organized by practical implementation across open-source codebases and professional training.
+        <div className="mb-10 sm:mb-12">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#DF1B24] mb-3">
+            TECHNICAL STACK
           </p>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-[#111111] tracking-[-0.03em] leading-[1.1]">
+            Technologies I <span className="text-[#DF1B24]">work with</span>
+          </h2>
         </div>
 
-        {/* Typographic Technical Skills Matrix (Clean editorial grouping, NO wall of rounded cards) */}
-        <div className="border-t border-[var(--border)] divide-y divide-[var(--border)] font-sans">
-          {SKILL_GROUPS.map((group, idx) => {
-            const isHovered = activeGroupIndex === idx;
+        {/* Clean White Bento Cards matching the video's Frontend / Data & AI boxes */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {SKILL_GROUPS.map((group) => {
+            const isGroupActive = activeSkill.groupId === group.id;
 
             return (
               <div
                 key={group.id}
-                onMouseEnter={() => setActiveGroupIndex(idx)}
-                onMouseLeave={() => setActiveGroupIndex(null)}
-                tabIndex={0}
-                onFocus={() => setActiveGroupIndex(idx)}
-                onBlur={() => setActiveGroupIndex(null)}
-                className={`py-7 sm:py-9 px-3 sm:px-5 transition-all duration-200 outline-none cursor-default rounded-xl ${
-                  isHovered ? "bg-[var(--surface)] shadow-xs border border-[var(--border)]" : "border border-transparent"
-                }`}
+                className="bento-card p-6 sm:p-7 flex flex-col justify-between gap-5"
               >
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start">
-                  {/* Category Name & Meta (4 cols) */}
-                  <div className="md:col-span-4 space-y-1.5">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--primary-accent)] block">
-                      Index 0{idx + 1}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-display font-semibold text-[var(--text-primary)] tracking-tight">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#111111] tracking-tight">
                       {group.title}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-[var(--text-muted)] font-sans leading-relaxed">
-                      {group.description}
-                    </p>
+                    <span className="font-mono text-[11px] text-[#8C8C8C]">
+                      {group.skills.length} tools
+                    </span>
                   </div>
 
-                  {/* Skills Labels with Clean Editorial Grouping (8 cols) */}
-                  <div className="md:col-span-8 space-y-3">
-                    <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                      {group.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className={`px-3 py-1.5 rounded-md text-xs sm:text-[13px] font-mono border transition-all duration-200 ${
-                            isHovered
-                              ? "bg-[var(--surface-warm)] text-[var(--text-primary)] border-[var(--primary-accent)] shadow-xs font-medium"
-                              : "bg-[var(--surface-subtle)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[var(--primary-accent)] hover:text-[var(--primary-accent)]"
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((skill) => {
+                      const isThisActive =
+                        isGroupActive && activeSkill.name === skill.name;
+
+                      return (
+                        <button
+                          key={skill.name}
+                          type="button"
+                          onMouseEnter={() =>
+                            setActiveSkill({
+                              groupId: group.id,
+                              name: skill.name,
+                              usedIn: skill.usedIn,
+                            })
+                          }
+                          onMouseLeave={() =>
+                            setActiveSkill({ groupId: null, name: null, usedIn: null })
+                          }
+                          onFocus={() =>
+                            setActiveSkill({
+                              groupId: group.id,
+                              name: skill.name,
+                              usedIn: skill.usedIn,
+                            })
+                          }
+                          onBlur={() =>
+                            setActiveSkill({ groupId: null, name: null, usedIn: null })
+                          }
+                          onClick={() =>
+                            setActiveSkill((prev) =>
+                              prev.groupId === group.id && prev.name === skill.name
+                                ? { groupId: null, name: null, usedIn: null }
+                                : {
+                                    groupId: group.id,
+                                    name: skill.name,
+                                    usedIn: skill.usedIn,
+                                  }
+                            )
+                          }
+                          className={`px-3 py-1.5 rounded-lg text-xs sm:text-[13px] font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF1B24]/40 ${
+                            isThisActive
+                              ? "bg-[#DF1B24] text-white"
+                              : "bg-[#F5F5F3] text-[#222222] hover:bg-[#ECECE8]"
                           }`}
                         >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Applied In footnote when hovered */}
-                    {group.appliedIn && (
-                      <p className="text-xs font-mono text-[var(--text-muted)] pt-1 flex items-center gap-2">
-                        <span className="text-[var(--primary-accent)] font-semibold">&bull;</span>
-                        <span>Applied in: {group.appliedIn}</span>
-                      </p>
-                    )}
+                          {skill.name}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
+
+                {/* Subtle per-skill project attribution line */}
+                <p className="min-h-[1.25rem] pt-2 border-t border-black/[0.06] text-[11px] font-mono text-[#737373] truncate">
+                  {isGroupActive ? (
+                    <>
+                      <span className="text-[#DF1B24] font-semibold">
+                        {activeSkill.name}:
+                      </span>{" "}
+                      {activeSkill.usedIn}
+                    </>
+                  ) : (
+                    <span>Hover or tap a tool to see applied projects</span>
+                  )}
+                </p>
               </div>
             );
           })}
