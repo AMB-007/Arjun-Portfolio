@@ -156,33 +156,21 @@ export const SKILL_GROUPS = [
   },
 ];
 
-// Compact unified timeline merging experience, current program, education, certifications, and NSS
+// Compact unified timeline merging internship, education, certifications, and NSS
 export const EXPERIENCE_TIMELINE = [
   {
     id: "ds-intern",
     title: "Data Science Intern",
     organization: "Luminar Technolab",
-    period: "2026 — Present",
+    period: "2026 — Present · 6 Months",
     status: "Current role",
     type: "Internship",
     highlighted: false,
-    summary: "Applying Python, SQL, exploratory data analysis, predictive modeling, and Power BI workflows to structured analytical tasks.",
+    summary:
+      "6-month Python Data Science, ML-AI & Power BI internship applying SQL querying, Pandas/NumPy EDA, supervised ML ensembles, CNNs, and Power BI DAX workflows.",
     details: [
-      "Perform exploratory data cleaning, outlier checks, and summary profiling across tabular datasets with Pandas and NumPy.",
-      "Author relational SQL queries and interactive Power BI views to communicate trends and model evaluation outcomes.",
-    ],
-  },
-  {
-    id: "luminar-program",
-    title: "Python Data Science, ML-AI & Power BI Program",
-    organization: "Luminar Technolab",
-    period: "2026 · 6 Months",
-    status: "In progress",
-    type: "Training",
-    highlighted: false,
-    summary: "Intensive training covering Python, SQL, tabular EDA, supervised ML ensembles, CNNs, AWS basics, and Power BI DAX modeling.",
-    details: [
-      "Core modules span NumPy/Pandas statistical profiling, Scikit-learn/XGBoost ensembles, SHAP attribution, convolutional vision, AWS EC2/S3 deployment basics, and star-schema Power BI dashboards.",
+      "Perform exploratory data cleaning, outlier checks, and statistical profiling across tabular datasets with Pandas and NumPy.",
+      "Build supervised ML ensembles (Scikit-learn, XGBoost, SHAP), relational SQL workflows, and interactive Power BI DAX dashboards.",
     ],
   },
   {
