@@ -48,7 +48,7 @@ export const HERO_PILLS = [
   { name: "TensorFlow", color: "#8B5CF6" },
 ];
 
-// 4 connected Expertise cards (02 highlighted in signature crimson red, matching the video)
+// 4 connected Expertise cards with clean uniform white bento styling
 export const EXPERTISE_CARDS = [
   {
     number: "01",
@@ -63,7 +63,7 @@ export const EXPERTISE_CARDS = [
     title: "Python & Deep Learning",
     description:
       "End-to-end pipelines spanning Pandas, NumPy, TensorFlow CNNs (94.8% specimen confidence), and Flask model serving.",
-    highlighted: true,
+    highlighted: false,
     iconType: "none",
   },
   {
