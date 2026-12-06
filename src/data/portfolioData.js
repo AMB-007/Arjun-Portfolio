@@ -38,14 +38,13 @@ export const PERSONAL_INFO = {
   resumePath: "/resume.html",
 };
 
-// Hero colored-dot tech pills matching the video's pill strip using Arjun's actual primary stack
+// Core skills from the resume displayed cleanly in the Hero pill row
 export const HERO_PILLS = [
   { name: "Python", color: "#3776AB" },
   { name: "SQL", color: "#DF1B24" },
   { name: "Power BI", color: "#EAB308" },
+  { name: "Pandas", color: "#10B981" },
   { name: "Scikit-learn", color: "#F97316" },
-  { name: "XGBoost & SHAP", color: "#10B981" },
-  { name: "TensorFlow", color: "#8B5CF6" },
 ];
 
 // 4 connected Expertise cards with clean uniform white bento styling
@@ -112,7 +111,7 @@ export const PROOF_METRICS = [
   },
 ];
 
-// 4 aligned capability/skill boxes with real per-skill project attribution
+// 4 aligned capability/skill boxes showing core Data Science skills from the resume
 export const SKILL_GROUPS = [
   {
     id: "programming-data",
@@ -126,14 +125,12 @@ export const SKILL_GROUPS = [
   },
   {
     id: "machine-learning",
-    title: "Machine Learning & AI",
+    title: "Machine Learning",
     skills: [
       { name: "Scikit-learn", usedIn: "WebShield Random Forest & Career Recommendation cross-validation" },
       { name: "XGBoost", usedIn: "Career Recommendation Ensemble (35% soft-voting weight)" },
       { name: "LightGBM", usedIn: "Career Recommendation Ensemble (20% soft-voting weight)" },
-      { name: "CatBoost", usedIn: "Career Recommendation Ensemble (30% soft-voting weight)" },
       { name: "Random Forest", usedIn: "WebShield severity triage & Career ensemble benchmark" },
-      { name: "TensorFlow (CNN)", usedIn: "Rock Identification Studio 13-class geological vision model" },
       { name: "SHAP", usedIn: "Career Recommendation TreeExplainer local feature attribution" },
     ],
   },
@@ -141,7 +138,7 @@ export const SKILL_GROUPS = [
     id: "visualization-bi",
     title: "Visualization & BI",
     skills: [
-      { name: "Power BI", usedIn: "Luminar Technolab BI training & analytical KPI reporting" },
+      { name: "Power BI", usedIn: "Luminar Technolab BI internship & analytical KPI reporting" },
       { name: "DAX", usedIn: "Time-intelligence & calculated KPI measures at Luminar Technolab" },
       { name: "Power Query", usedIn: "Multi-source SQL/CSV ETL normalization at Luminar Technolab" },
       { name: "Matplotlib", usedIn: "Exploratory distribution & correlation audits in ML notebooks" },
@@ -150,14 +147,11 @@ export const SKILL_GROUPS = [
   },
   {
     id: "tools",
-    title: "Databases, Serving & Web",
+    title: "Tools & Databases",
     skills: [
       { name: "MySQL", usedIn: "Career Recommendation (19 tables), Assessment Engine, Time Tracker DB" },
       { name: "Flask", usedIn: "Career Recommendation, Rock CNN inference & WebShield telemetry APIs" },
       { name: "Git & GitHub", usedIn: "Version control & open-source documentation (@AMB-007)" },
-      { name: "AWS basics", usedIn: "Cloud compute (EC2) & object storage (S3) program at Luminar Technolab" },
-      { name: "JavaScript", usedIn: "ChRoMALaB, Lunar Ephemeris Dashboard & interactive reporting UIs" },
-      { name: "HTML & CSS", usedIn: "Aesthetix 60-hr Front End Web Dev & responsive project interfaces" },
     ],
   },
 ];
