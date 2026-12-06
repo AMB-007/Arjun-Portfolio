@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
 import { Expertise } from "@/components/sections/Expertise";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
@@ -9,7 +10,7 @@ import { Contact } from "@/components/sections/Contact";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 import { useActiveSection } from "@/hooks/useActiveSection";
 
-const SECTION_IDS = ["about", "expertise", "stack", "work", "experience", "contact"];
+const SECTION_IDS = ["hero", "about", "expertise", "stack", "work", "experience", "contact"];
 
 function NotFoundView() {
   return (
@@ -68,13 +69,14 @@ export function App() {
         Skip to main content
       </a>
 
-      {/* Sticky Video-Matched Navbar */}
+      {/* Adaptive Navbar (white-on-red over Hero, light stone below) */}
       <Navbar activeSection={activeSection} />
 
       {/* Main Content Sections */}
       <main id="main-content" tabIndex="-1" className="flex-1 outline-none">
         <ErrorBoundary>
           <Hero />
+          <About />
           <Expertise />
           <Skills />
           <Projects />
