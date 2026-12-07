@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowUpRight, BookOpen, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import { PROJECTS_DATA } from "@/data/projects";
 import { CASE_STUDIES } from "@/data/caseStudiesData";
 import { PERSONAL_INFO } from "@/data/portfolioData";
@@ -22,10 +22,10 @@ export function Projects() {
   return (
     <section
       id="work"
-      className="py-20 sm:py-28 bg-[#F5F5F3] border-t border-black/[0.06]"
+      className="py-14 sm:py-20 lg:py-24 bg-[#F5F5F3] border-t border-black/[0.06]"
     >
       <div className="site-container">
-        {/* Section Header matching the video */}
+        {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#DF1B24] mb-3">
@@ -45,7 +45,7 @@ export function Projects() {
               >
                 github.com/{PERSONAL_INFO.githubUsername}
               </a>{" "}
-              with verified accuracy metrics &amp; full case studies.
+              with verified accuracy metrics &amp; interactive case studies.
             </p>
           </div>
 
@@ -60,7 +60,7 @@ export function Projects() {
           </a>
         </div>
 
-        {/* 3x2 Numbered White Card Grid matching frames 00:06 - 00:10 */}
+        {/* 3x2 Numbered White Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {visibleProjects.map((project) => {
             const hasCaseStudy = Boolean(CASE_STUDIES[project.id]);
@@ -84,7 +84,14 @@ export function Projects() {
 
                   {/* Clean Project Title */}
                   <h3 className="font-display text-lg font-bold text-[#111111] tracking-tight leading-snug group-hover:text-[#DF1B24] transition-colors">
-                    {project.title}
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline underline-offset-4 decoration-[#DF1B24]/40"
+                    >
+                      {project.title}
+                    </a>
                   </h3>
 
                   {/* Concise Description */}
@@ -93,8 +100,8 @@ export function Projects() {
                   </p>
                 </div>
 
-                {/* Bottom Card Footer: Language Dot + Stack + Action */}
-                <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between gap-2 text-xs">
+                {/* Bottom Card Footer: Stack + Case Study / Live / GitHub Links */}
+                <div className="pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-x-2 gap-y-2 text-xs">
                   <div className="inline-flex items-center gap-2 font-medium text-[#525252] min-w-0">
                     <span
                       aria-hidden="true"
@@ -117,6 +124,18 @@ export function Projects() {
                         <span>Case study</span>
                       </button>
                     )}
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open live app for ${project.title}`}
+                        className="inline-flex items-center gap-1 font-semibold text-[#111111] hover:text-[#DF1B24] transition-colors"
+                      >
+                        <span>Live</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                     <a
                       href={project.githubUrl}
                       target="_blank"
@@ -124,7 +143,7 @@ export function Projects() {
                       aria-label={`Open ${project.title} on GitHub`}
                       className="inline-flex items-center gap-1 font-semibold text-[#111111] hover:text-[#DF1B24] transition-colors"
                     >
-                      <span>Code</span>
+                      <span>GitHub</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -134,7 +153,7 @@ export function Projects() {
           })}
         </div>
 
-        {/* Toggle for remaining 2 archived builds (07-08) */}
+        {/* Toggle for remaining projects */}
         {PROJECTS_DATA.length > 6 && (
           <div className="mt-8 flex justify-center">
             <button
@@ -157,7 +176,7 @@ export function Projects() {
         )}
       </div>
 
-      {/* Preserved Detailed Case Study Modal (SHAP / CNN / Severity Visualizations) */}
+      {/* Detailed Case Study Modal */}
       <CaseStudyModal
         project={selectedProject}
         isOpen={Boolean(selectedProject)}
