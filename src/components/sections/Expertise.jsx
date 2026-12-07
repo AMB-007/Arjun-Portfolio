@@ -6,7 +6,7 @@ export function Expertise() {
   return (
     <section
       id="expertise"
-      className="py-20 sm:py-28 bg-[#F5F5F3] border-t border-black/[0.06]"
+      className="py-14 sm:py-20 lg:py-24 bg-[#F5F5F3] border-t border-black/[0.06]"
     >
       <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -20,8 +20,8 @@ export function Expertise() {
               <span className="text-[#DF1B24]">code</span>
             </h2>
             <p className="text-sm sm:text-[15px] text-[#666666] leading-relaxed max-w-md">
-              What Arjun focuses on across applied ML pipelines, SQL
-              architectures, and Luminar Technolab analytics.
+              What Arjun builds across Machine Learning, Deep Learning, Computer
+              Vision, and Generative AI workflows at Luminar Technolab.
             </p>
           </div>
 
