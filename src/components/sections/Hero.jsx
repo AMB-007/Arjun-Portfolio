@@ -5,21 +5,21 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden text-white pt-24 sm:pt-28 pb-24 sm:pb-32"
+      className="relative overflow-hidden text-white pt-20 sm:pt-24 pb-20 sm:pb-24 lg:pb-28"
       style={{
         background:
           "linear-gradient(128deg, #F0222A 0%, #DF1B24 52%, #B91119 100%)",
       }}
     >
-      <div className="site-container relative z-10 py-8 sm:py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="site-container relative z-10 py-5 sm:py-8 lg:py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Main Intro & CTAs */}
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-left">
-            <h1 className="font-display text-[2.75rem] sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.035em] leading-[1.04] text-white">
+          <div className="lg:col-span-7 space-y-3.5 sm:space-y-4 text-left">
+            <h1 className="font-display text-[2.25rem] sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-[-0.035em] leading-[1.04] text-white">
               Hi, I&apos;m Arjun
             </h1>
 
-            <p className="font-display text-2xl sm:text-3xl lg:text-[2.15rem] font-bold tracking-[-0.02em] text-white/95">
+            <p className="font-display text-xl sm:text-3xl lg:text-[2rem] font-bold tracking-[-0.02em] text-white/95">
               Data Scientist
             </p>
 
@@ -27,25 +27,25 @@ export function Hero() {
               {PERSONAL_INFO.role}
             </p>
 
-            <div className="pt-3 flex flex-wrap items-center gap-3.5">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <a
                 href="#work"
-                className="inline-flex items-center justify-center rounded-full bg-white hover:bg-neutral-100 text-[#111111] text-sm font-bold px-6 py-3 shadow-md transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center rounded-full bg-white hover:bg-neutral-100 text-[#111111] text-xs sm:text-sm font-bold px-5 sm:px-6 py-2.5 sm:py-3 shadow-md transition-all hover:-translate-y-0.5"
               >
                 View my work
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center rounded-full border border-white/45 bg-black/10 hover:bg-white/15 text-white text-sm font-semibold px-6 py-3 transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center rounded-full border border-white/45 bg-black/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold px-5 sm:px-6 py-2.5 sm:py-3 transition-all hover:-translate-y-0.5"
               >
                 Contact me
               </a>
             </div>
           </div>
 
-          {/* Right Column: Framed ARJUN M BABU Emblem Card matching top banner */}
+          {/* Right Column: Framed ARJUN M BABU Emblem Card */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="w-[260px] sm:w-[300px] lg:w-[324px] aspect-[5/5.5] rounded-[24px] border-[4px] border-white bg-[#DF1B24] p-2.5 shadow-[0_24px_48px_-14px_rgba(0,0,0,0.42)] flex items-center justify-center">
+            <div className="w-[216px] sm:w-[272px] lg:w-[296px] aspect-[10/11] rounded-[24px] border-[4px] border-white bg-[#DF1B24] p-2 sm:p-2.5 shadow-[0_24px_48px_-14px_rgba(0,0,0,0.42)] flex items-center justify-center">
               <div className="w-full h-full rounded-[16px] bg-[#DF1B24] flex items-center justify-center overflow-hidden">
                 <svg
                   viewBox="0 0 280 300"
