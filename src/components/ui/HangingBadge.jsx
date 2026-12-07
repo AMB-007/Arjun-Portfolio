@@ -24,7 +24,7 @@ export function HangingBadge() {
         {/* Thin Vertical String */}
         <div
           aria-hidden="true"
-          className="w-[2px] h-14 sm:h-16 bg-gradient-to-b from-neutral-500/80 via-neutral-600 to-neutral-800"
+          className="w-[2px] h-10 sm:h-14 bg-gradient-to-b from-neutral-500/80 via-neutral-600 to-neutral-800"
         />
 
         {/* Interactive 3D Flippable Lanyard Card */}
@@ -32,7 +32,7 @@ export function HangingBadge() {
           type="button"
           onClick={() => setIsFlipped((prev) => !prev)}
           aria-label={isFlipped ? "Flip badge back to graphic emblem" : "Flip badge to view Arjun's portrait"}
-          className="group relative w-[258px] sm:w-[292px] h-[332px] sm:h-[374px] cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#DF1B24]/40 rounded-[28px] perspective-1200"
+          className="group relative w-[224px] sm:w-[268px] lg:w-[286px] aspect-[4/5] cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#DF1B24]/40 rounded-[28px] perspective-1200"
         >
           {/* Top Metallic Punch Clip on Card */}
           <div
@@ -187,7 +187,7 @@ export function HangingBadge() {
                   />
                   <div className="absolute bottom-2.5 left-3 right-3 text-left text-white">
                     <p className="text-xs font-bold tracking-tight leading-tight">Arjun M Babu</p>
-                    <p className="text-[10px] font-mono text-white/80">Data Scientist &amp; ML · Kochi</p>
+                    <p className="text-[10px] font-mono text-white/80">Data Scientist · Ernakulam, Kerala</p>
                   </div>
                 </div>
                 <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-black/75 text-white text-[10px] font-mono">
