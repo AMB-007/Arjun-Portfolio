@@ -11,7 +11,7 @@ export function Skills() {
   return (
     <section
       id="stack"
-      className="py-20 sm:py-24 bg-[#F5F5F3] border-t border-black/[0.06]"
+      className="py-14 sm:py-20 lg:py-24 bg-[#F5F5F3] border-t border-black/[0.06]"
     >
       <div className="site-container">
         <div className="mb-10 sm:mb-12">
@@ -97,7 +97,7 @@ export function Skills() {
                 </div>
 
                 {/* Subtle per-skill project attribution line */}
-                <p className="min-h-[1.25rem] pt-2 border-t border-black/[0.06] text-[11px] font-mono text-[#737373] truncate">
+                <p className="min-h-[1.5rem] pt-2 border-t border-black/[0.06] text-[11px] font-mono text-[#737373] leading-relaxed">
                   {isGroupActive ? (
                     <>
                       <span className="text-[#DF1B24] font-semibold">
