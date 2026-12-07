@@ -1,11 +1,73 @@
 export const CASE_STUDIES = {
+  "human-procrastination": {
+    id: "human-procrastination",
+    title: "Human Procrastination and Task Completion",
+    projectNumber: "01",
+    category: "Classification ML · Behavioral EDA · Streamlit App",
+    overview:
+      "End-to-end machine learning classification pipeline and interactive 4-tab Streamlit application predicting task completion vs. procrastination across 615,671 cleaned behavioral, cognitive, and sleep records.",
+    problemStatement:
+      "Task trackers measure deadlines without modeling how cognitive focus, burnout, fatigue, and sleep debt jointly drive task abandonment.",
+    objective:
+      "Preprocess 627k+ raw records, identify dominant behavioral drivers via Pearson correlation and EDA, benchmark 4 classifiers, and deploy real-time inference via Streamlit.",
+    datasetAndSource:
+      "627,866 raw behavioral, cognitive, and sleep records cleaned to 615,671 rows across 21 features and evaluated on a stratified 70/30 holdout split (184,702 test samples).",
+    dataPreprocessing:
+      "1. Deduplication & Pruning: Removed duplicates and 8 redundant columns (615,671 x 21).\n2. Imputation & Regex Cleaning: Median/mode imputation and text normalization.\n3. Encoding & Scaling: Ordinal + one-hot encoding followed by StandardScaler.",
+    featureEngineering:
+      "Mapped user profiles (Student, Perfectionist, Disciplined, Chronic Procrastinator, Busy Worker), moods, life events, and sleep debt indicators into scaled model features.",
+    edaHighlights:
+      "Focus_Level (+0.52), Prior Satisfaction (+0.45), and Motivation (+0.41) emerged as strongest completion drivers; State_Burnout (-0.40) and Fatigue_Level (-0.35) strongly drove incompletion.",
+    modelSelection:
+      "Benchmarked Random Forest, Decision Tree, Gaussian Naive Bayes, and K-Nearest Neighbors classifiers on identical stratified holdout splits.",
+    trainingMethodology:
+      "Trained and serialized all 4 classifiers alongside StandardScaler and feature schemas using Joblib for zero-latency multi-model switching inside Streamlit.",
+    evaluationMetrics: {
+      trainPerformance: "Dataset Scale: 615,671 cleaned rows | 184,702 holdout test samples",
+      validationPerformance: "Random Forest (Notebook): 86.93% | KNN: 83.00% | Naive Bayes: 81.93%",
+      testPerformance: "Deployed Decision Tree: 87.29% Accuracy | 86.73% Weighted F1 | Deployed RF: 86.65%",
+      confusionMatrixNote: "Tree-based classifiers outperformed distance and Gaussian baselines on non-linear burnout and focus interactions.",
+    },
+    results:
+      "Deployed a 4-tab Streamlit intelligence suite featuring a real-time multi-model predictor, benchmark comparison charts, full-dataset Plotly EDA visualizations, and searchable data explorer.",
+    limitations:
+      "Self-reported behavioral indicators can shift across student vs. full-time occupational cohorts.",
+    futureImprovements:
+      "Add SHAP local feature explanations per prediction and longitudinal multi-week habit tracking.",
+    architecture: {
+      title: "615k-Record Cleaning, 4-Classifier Benchmark & Streamlit Deployment",
+      flow: [
+        { label: "01. Ingestion & Clean", detail: "Deduplicate & clean 627,866 raw rows to 615,671 x 21", tech: "Python, Pandas, Regex" },
+        { label: "02. Encoding & Scale", detail: "Ordinal/one-hot encoding + StandardScaler on 70/30 split", tech: "Scikit-learn, NumPy" },
+        { label: "03. Benchmark 4 ML", detail: "Train Decision Tree, Random Forest, Naive Bayes & KNN", tech: "Scikit-learn" },
+        { label: "04. Serialize Artifacts", detail: "Bundle models, scaler & precomputed EDA via Joblib", tech: "Joblib" },
+        { label: "05. Interactive Web UI", detail: "4-tab Streamlit app with real-time gauges & Plotly EDA", tech: "Streamlit, Plotly" },
+      ],
+    },
+    codeSnippet: `# Multi-Classifier Inference Pipeline (Joblib + StandardScaler)
+import joblib
+import pandas as pd
+
+bundle = joblib.load("all_models.joblib")
+scaler = joblib.load("scaler.joblib")
+features = joblib.load("features.joblib")
+
+def predict_completion(input_row: dict, model_name: str = "Decision Tree"):
+    df = pd.DataFrame([input_row])[features]
+    X_scaled = scaler.transform(df)
+    model = bundle[model_name]
+    proba = model.predict_proba(X_scaled)[0]
+    return {"completed_prob": float(proba[1]), "prediction": int(proba[1] >= 0.5)}`,
+    githubUrl: "https://github.com/AMB-007/Human-Procrastination-and-Task-Completion",
+  },
+
   "career-recommendation": {
     id: "career-recommendation",
     title: "Personalized Career Recommendation System",
-    projectNumber: "01",
-    category: "Ensemble ML · SHAP Explainability · Flask Model Serving · MySQL",
+    projectNumber: "02",
+    category: "Ensemble ML · SHAP Explainability · Flask & MySQL",
     overview:
-      "End-to-end supervised guidance pipeline translating cognitive assessments across 19 dimensions into a 72-feature normalized vector, scored by a weighted soft-voting ensemble (XGBoost, CatBoost, LightGBM, Random Forest) with local SHAP attributions.",
+      "End-to-end supervised guidance pipeline translating cognitive assessments, student interests, and academic profiles into a 72-feature normalized vector, comparing XGBoost and LightGBM classifiers with SHAP explainability in a Flask + MySQL app.",
     problemStatement:
       "Conventional career assessments use static questionnaires that either confuse school students with technical terminology or return black-box recommendations without measurable reasoning.",
     objective:
@@ -66,7 +128,7 @@ def predict_career_cluster(feature_vector_72d, models, weights):
   "rock-identification": {
     id: "rock-identification",
     title: "Rock Identification Studio (CNN)",
-    projectNumber: "02",
+    projectNumber: "03",
     category: "Computer Vision · Convolutional Neural Networks · Flask Serving",
     overview:
       "Convolutional neural network image classifier categorizing geological rock specimens across 13 mineralogical classes from normalized 64×64 RGB tensors.",
@@ -127,7 +189,7 @@ def preprocess_and_predict(image_path, model, class_names):
   webshield: {
     id: "webshield",
     title: "WebShield — Security Telemetry & Threat ML",
-    projectNumber: "03",
+    projectNumber: "04",
     category: "Random Forest Classification · Security Telemetry Analytics",
     overview:
       "Centralized security telemetry ingestion and automated classification pipeline scoring Nmap, Burp Suite, and HTTP auth logs across 4 severity tiers using Random Forest.",
@@ -168,105 +230,16 @@ def preprocess_and_predict(image_path, model, class_names):
         { label: "04. Triage Feed", detail: "Flask JSON API serving sorted alert queue", tech: "Flask" },
       ],
     },
-    codeSnippet: `# Behavioral Feature Extraction & Random Forest Triage
-import numpy as np
+    codeSnippet: `# Security Telemetry Feature Vector & Severity Scoring
+import math
+from collections import Counter
 
-def extract_security_features(event):
-    req_rate = event.get("failed_auth_count_60s", 0)
-    query = event.get("query_string", "").upper()
-    sql_hits = sum(1 for kw in ("UNION", "SELECT", "DROP", "' OR", "--") if kw in query)
-    return np.array([[req_rate, sql_hits, len(event.get("body", ""))]])
-
-def triage_event(event, rf_model):
-    code = int(rf_model.predict(extract_security_features(event))[0])
-    tiers = ("LOW", "MEDIUM", "HIGH", "CRITICAL")
-    return {"severity": tiers[code], "escalate": code >= 2}`,
+def shannon_entropy(payload: str) -> float:
+    if not payload:
+        return 0.0
+    counts = Counter(payload)
+    total = len(payload)
+    return -sum((c / total) * math.log2(c / total) for c in counts.values())`,
     githubUrl: "https://github.com/AMB-007/WEBSHIELD",
   },
-
-  weathervista: {
-    id: "weathervista",
-    title: "WeatherVista — Atmospheric Telemetry",
-    projectNumber: "04",
-    category: "Time-Series Telemetry · Geospatial Visualization",
-    overview:
-      "Atmospheric telemetry service proxying Open-Meteo REST data with server-side caching, EPA-aligned AQI composite scoring, and 7-day forecast trends.",
-    problemStatement: "Raw multivariate weather parameters are difficult to compare cleanly across coordinates and multi-day windows.",
-    objective: "Aggregate hourly forecast and particulate matter series behind a cached Flask proxy paired with interactive coordinate rendering.",
-    datasetAndSource: "Open-Meteo REST hourly & daily weather, PM2.5/PM10 particulate matter, UV index, and surface pressure feeds.",
-    dataPreprocessing: "In-memory TTL caching proxy and metric/imperial unit standardization.",
-    featureEngineering: "Derived 7-day temperature gradients, diurnal temperature range, and multi-pollutant AQI category scoring.",
-    evaluationMetrics: {
-      testPerformance: "84% cache hit rate on repeat lookups · <250ms cached response latency across 100+ test cities",
-    },
-    results: "Delivers 7-day predictive trends and spatial pinpoints on an interactive 3D Earth view.",
-    githubUrl: "https://github.com/AMB-007/Weather-app",
-  },
-
-  "quiz-application": {
-    id: "quiz-application",
-    title: "Interactive Assessment Engine & Relational Schema",
-    projectNumber: "05",
-    category: "Relational SQL · Data Systems",
-    overview:
-      "Normalized MySQL assessment platform tracking student attempts, server-side answer key grading, and historical accuracy rollups.",
-    problemStatement: "Manual exam scoring introduces grading inconsistency and lacks structured historical cohort metrics.",
-    objective: "Design an ACID-compliant relational schema and server-side evaluation engine in Python Flask and MySQL 8.x.",
-    evaluationMetrics: {
-      testPerformance: "100% server-side answer verification · <50ms attempt mark aggregation",
-    },
-    results: "Persistent score histories, retake governance, and instant cohort breakdowns.",
-    githubUrl: "https://github.com/AMB-007/Quiz-App",
-  },
-
-  chromalab: {
-    id: "chromalab",
-    title: "ChRoMALaB — Algorithmic Color Theory Studio",
-    projectNumber: "06",
-    category: "Mathematical Computing · WCAG 2.1",
-    overview:
-      "Zero-dependency computational toolkit executing WCAG 2.1 relative luminance formulas, Euclidean color distances, and 3×3 CVD matrix transforms.",
-    problemStatement: "Evaluating WCAG accessibility and colorblind contrast geometrically often relies on fragmented tools.",
-    objective: "Implement exact CIE luminance linearization and Brettel-Viénot simulation matrices natively in browser Canvas/JS.",
-    evaluationMetrics: {
-      testPerformance: "14 algorithmic color/contrast tools conforming to WCAG 2.1 specification",
-    },
-    results: "Interactive contrast auditing and instant token exports.",
-    githubUrl: "https://github.com/AMB-007/ChRoMALaB",
-  },
-
-  "study-planner": {
-    id: "study-planner",
-    title: "Academic Time Tracker & Relational Database",
-    projectNumber: "07",
-    category: "Relational Data Systems · SQL",
-    overview:
-      "Normalized MySQL persistence backend recording focus intervals, course keys, and SQL aggregate productivity rollups.",
-    problemStatement: "Ephemeral browser timers discard longitudinal study duration data needed to spot weekly focus trends.",
-    objective: "Persist timestamped focus intervals in MySQL with SQL date/time grouping queries for weekly subject summaries.",
-    evaluationMetrics: {
-      testPerformance: "<15ms weekly MySQL rollup query latency with foreign-key cascade integrity",
-    },
-    results: "Persistent subject-level focus analytics across study sessions.",
-    githubUrl: "https://github.com/AMB-007/Task_Management_App",
-  },
-
-  "lunar-dashboard": {
-    id: "lunar-dashboard",
-    slug: "lunar-dashboard",
-    title: "Lunar Ephemeris Computational Workspace",
-    projectNumber: "08",
-    category: "Quantitative Modeling · Ephemeris",
-    overview:
-      "Offline astronomical computation tool evaluating Julian day epochs, lunar phase angles, illumination percentages, and observation scoring.",
-    problemStatement: "Astronomical observation planning often depends on online tables even at dark-sky sites without reception.",
-    objective: "Compute lunar ephemeris coordinates and viewing readiness indices locally from trigonometric equations.",
-    evaluationMetrics: {
-      testPerformance: "Moon phase angle accuracy within ±0.2° of reference almanac baselines offline",
-    },
-    results: "Zero-network celestial tracking and observation readiness scoring.",
-    githubUrl: "https://github.com/AMB-007/Lunar-Planning-Dashboard",
-  },
 };
-
-export default CASE_STUDIES;
