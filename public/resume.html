@@ -3,466 +3,454 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arjun M Babu — Resume | Data Scientist &amp; Machine Learning</title>
-  <meta name="description" content="Resume of Arjun M Babu — B.Tech CSE (Toc H Institute, 2022–2026). Data Science Intern at Luminar Technolab. Skilled in Python, SQL, Power BI, EDA, and explainable Machine Learning.">
+  <title>Arjun M Babu — Resume | Data Scientist</title>
+  <meta name="description" content="Resume of Arjun M Babu — Data Scientist & B.Tech CSE graduate (2022–2026). Data Science Intern at Luminar Technolab.">
   <link rel="icon" type="image/svg+xml" href="/ds-icon.svg?v=2">
   <link rel="shortcut icon" href="/ds-icon.svg?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
     }
-    :root {
-      --bg: #F4F1EA;
-      --surface: #FBFAF6;
-      --surface-subtle: #ECE7DC;
-      --border: #D9D2C3;
-      --text-primary: #17202E;
-      --text-secondary: #4B5565;
-      --text-muted: #5E6472;
-      --accent: #2D4263;
-      --accent-contrast: #FBFAF6;
-      --highlight: #745730;
-    }
-    html.dark {
-      --bg: #0C1118;
-      --surface: #131A23;
-      --surface-subtle: #19212C;
-      --border: #232D3A;
-      --text-primary: #ECE9E1;
-      --text-secondary: #A9B1BD;
-      --text-muted: #85909F;
-      --accent: #8FA6C8;
-      --accent-contrast: #0C1118;
-      --highlight: #C2A06A;
-    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-      color: var(--text-primary);
-      background: var(--bg);
       margin: 0;
-      padding: 32px 16px;
+      padding: 20px 20px 40px;
+      background: #E8E8E5;
+      color: #111111;
+      font-family: "Calibri", "Carlito", "Segoe UI", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
-      transition: background 0.2s, color 0.2s;
     }
 
+    /* Top Action Bar (hidden when printing to PDF) */
     .print-bar {
-      max-width: 860px;
-      margin: 0 auto 20px auto;
+      width: 100%;
+      max-width: 816px;
+      margin: 0 auto 14px auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 12px 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      gap: 10px 14px;
+      padding: 10px 16px;
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 17, 17, 0.12);
       border-radius: 12px;
+      font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
       font-size: 13px;
-      font-family: 'JetBrains Mono', monospace;
+    }
+    .print-bar-title {
+      font-weight: 600;
+      color: #333333;
     }
     .print-actions {
       display: flex;
       gap: 12px;
       align-items: center;
+      flex-wrap: wrap;
     }
-    .mode-btn {
-      background: var(--surface-subtle);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .print-btn {
-      background: var(--accent);
-      color: var(--accent-contrast);
-      border: 1px solid transparent;
-      padding: 9px 16px;
-      border-radius: 8px;
+    .back-link {
+      color: #111111;
+      text-decoration: none;
       font-weight: 600;
       font-size: 13px;
-      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+    }
+    .back-link:hover {
+      color: #DF1B24;
+    }
+    .print-btn {
+      background: #111111;
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 9999px;
+      font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      font-weight: 600;
+      font-size: 12.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: opacity 0.15s ease;
+      white-space: nowrap;
+      transition: background 0.15s ease;
     }
-    .print-btn:hover { opacity: 0.9; }
-    .back-link {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Inter', sans-serif;
+    .print-btn:hover {
+      background: #DF1B24;
     }
-    .back-link:hover { color: var(--accent); }
 
+    /* Exact Letter/A4 White Resume Sheet */
     .resume-sheet {
-      max-width: 860px;
+      width: 100%;
+      max-width: 816px;
       margin: 0 auto;
-      background: var(--surface);
-      padding: 48px 56px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 20px 44px -18px rgba(12, 17, 24, 0.14);
+      background: #FFFFFF;
+      padding: 34px 44px 36px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.10);
+      color: #111111;
+      font-size: 12px;
+      line-height: 1.38;
+      overflow-wrap: break-word;
     }
-    @media (max-width: 640px) {
-      .resume-sheet { padding: 28px 22px; }
-    }
-    .header {
+
+    /* Centered Header matching PDF */
+    .doc-header {
       text-align: center;
-      margin-bottom: 28px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 9px;
+      border-bottom: 1.5px solid #222222;
+      margin-bottom: 10px;
     }
-    .candidate-name {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 38px;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      margin: 0 0 6px 0;
-      color: var(--text-primary);
+    .doc-name {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: #000000;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
     }
-    .candidate-role {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--highlight);
-      margin: 0 0 14px 0;
+    .doc-role {
+      margin: 2px 0 6px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111111;
     }
-    .contact-row {
+    .contact-lines {
+      font-size: 11.25px;
+      line-height: 1.46;
+      color: #111111;
+    }
+    .contact-line {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 8px 14px;
-      font-size: 12.5px;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--text-secondary);
+      gap: 2px 6px;
     }
     .contact-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      word-break: break-word;
     }
-    .contact-item a {
-      color: var(--accent);
+    .contact-lines a {
+      color: #111111;
       text-decoration: none;
     }
-    .contact-item a:hover { text-decoration: underline; }
-    .divider-pipe { color: var(--border); }
+    .contact-lines a:hover {
+      text-decoration: underline;
+    }
+    .sep {
+      color: #444444;
+    }
 
+    /* Section Headings matching PDF */
+    section {
+      margin-bottom: 9.5px;
+    }
+    section:last-child {
+      margin-bottom: 0;
+    }
     h2 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 20px;
-      font-weight: 500;
-      color: var(--text-primary);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-      margin: 26px 0 14px 0;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
+      margin: 0 0 5px 0;
+      padding-bottom: 2px;
+      border-bottom: 1px solid #333333;
+      font-size: 12.5px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #111111;
     }
-    h2 .section-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--highlight);
-      font-weight: 500;
-    }
-    p.summary-text {
-      font-size: 14.5px;
-      color: var(--text-secondary);
+
+    p {
       margin: 0;
-      line-height: 1.65;
     }
-    .skills-block {
-      font-size: 13.5px;
-      line-height: 1.85;
-      color: var(--text-primary);
-    }
-    .skills-block strong {
-      font-family: 'Inter', sans-serif;
-      color: var(--text-secondary);
-      font-weight: 600;
-      display: inline-block;
-      min-width: 170px;
-    }
-    .entry { margin-bottom: 18px; }
-    .entry-header {
+
+    /* Skills */
+    .skills-list {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .skills-list strong {
+      font-weight: 700;
+      color: #000000;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 8px;
+    }
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+    .entry-row {
+      display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-primary);
+      gap: 12px;
     }
-    .entry-header .title-link {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--accent);
+    .entry-title {
+      font-weight: 700;
+      color: #000000;
+      font-size: 12.25px;
+    }
+    .entry-right {
+      font-size: 11.5px;
+      color: #111111;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .entry-right a {
+      color: #111111;
       text-decoration: none;
-      font-weight: 500;
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
     }
-    .entry-header .date {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 500;
-      font-size: 12px;
-      color: var(--highlight);
+    .entry-right a:hover {
+      text-decoration: underline;
     }
     .entry-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-      margin-bottom: 6px;
-    }
-    ul.bullet-list {
-      margin: 4px 0 8px 18px;
-      padding: 0;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-    ul.bullet-list li { margin-bottom: 4px; }
-    .tech-inline {
-      font-family: 'Inter', sans-serif;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-primary);
+      margin-top: 1px;
+      color: #111111;
     }
 
+    /* Tight Bullets */
+    ul.resume-bullets {
+      margin: 3px 0 0 0;
+      padding-left: 17px;
+      list-style-type: disc;
+    }
+    ul.resume-bullets li {
+      margin-bottom: 1.5px;
+    }
+    ul.resume-bullets li:last-child {
+      margin-bottom: 0;
+    }
+    .tech-label {
+      font-weight: 700;
+      color: #000000;
+    }
+
+    /* Phone Responsive Ratios (< 600px) */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px 28px;
+      }
+      .print-bar {
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .print-bar-title {
+        font-size: 12px;
+      }
+      .print-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .resume-sheet {
+        padding: 20px 16px 24px;
+        font-size: 12.5px;
+        line-height: 1.45;
+        border-radius: 6px;
+      }
+      .doc-name {
+        font-size: 22px;
+      }
+      .doc-role {
+        font-size: 13px;
+      }
+      .contact-lines {
+        font-size: 11px;
+        line-height: 1.55;
+      }
+      .contact-line {
+        flex-direction: column;
+        gap: 1px;
+      }
+      .sep {
+        display: none;
+      }
+      .entry-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+      .entry-right {
+        white-space: normal;
+        font-size: 11px;
+        color: #444444;
+      }
+      .entry-right a {
+        color: #DF1B24;
+        font-weight: 700;
+        text-decoration: underline;
+      }
+      section {
+        margin-bottom: 12px;
+      }
+      ul.resume-bullets {
+        padding-left: 16px;
+      }
+      ul.resume-bullets li {
+        margin-bottom: 3px;
+      }
+    }
+
+    /* Print Exact Single-Page Layout */
     @media print {
       body {
-        background: #ffffff !important;
-        color: #111827 !important;
+        background: #FFFFFF !important;
         padding: 0 !important;
-        font-size: 10.5pt !important;
+        margin: 0 !important;
       }
-      .print-bar { display: none !important; }
+      .print-bar {
+        display: none !important;
+      }
       .resume-sheet {
-        background: #ffffff !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
         max-width: 100% !important;
-        color: #111827 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        font-size: 9.8pt !important;
+        line-height: 1.36 !important;
       }
-      .candidate-name { color: #000000 !important; }
-      .candidate-role, .contact-row, .contact-item { color: #374151 !important; }
-      .contact-item a { color: #111827 !important; }
-      .divider-pipe { color: #9ca3af !important; }
-      h2 { color: #000000 !important; border-bottom: 1.5px solid #111827 !important; }
-      h2 .section-num { color: #4b5563 !important; }
-      p.summary-text, .skills-block, ul.bullet-list, .entry-header { color: #1f2937 !important; }
-      .skills-block strong, .tech-inline { color: #111827 !important; }
-      .entry-header .title-link { color: #111827 !important; background: none !important; border: none !important; padding: 0 !important; }
-      .entry-header .date, .entry-sub { color: #4b5563 !important; }
-      @page { margin: 12mm 14mm; }
+      a {
+        color: #111111 !important;
+        text-decoration: none !important;
+      }
+      @page {
+        size: letter portrait;
+        margin: 10mm 13mm;
+      }
     }
   </style>
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("portfolio-theme");
-        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var mode = (!saved || saved === "system") ? (prefersDark ? "dark" : "light") : saved;
-        document.documentElement.classList.add(mode);
-      } catch (e) {}
-    })();
-    function toggleResumeTheme() {
-      var html = document.documentElement;
-      var next = html.classList.contains("dark") ? "light" : "dark";
-      html.classList.remove("dark", "light");
-      html.classList.add(next);
-      try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
-    }
-  </script>
 </head>
 <body>
 
   <div class="print-bar">
-    <span>Arjun M Babu · Curriculum Vitae</span>
+    <span class="print-bar-title">Arjun M Babu · Resume</span>
     <div class="print-actions">
-      <a href="/" class="back-link">&larr; Portfolio</a>
-      <button type="button" class="mode-btn" onclick="toggleResumeTheme()">Toggle theme</button>
+      <a href="/" class="back-link">&larr; Back to Portfolio</a>
       <button type="button" class="print-btn" onclick="window.print()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
         Download / Print PDF
       </button>
     </div>
   </div>
 
   <main class="resume-sheet">
-    <header class="header">
-      <h1 class="candidate-name">Arjun M Babu</h1>
-      <p class="candidate-role">Data Scientist &bull; Machine Learning &amp; Analytics</p>
-      <div class="contact-row">
-        <span class="contact-item"><a href="https://github.com/AMB-007" target="_blank" rel="noopener">github.com/AMB-007</a></span>
-        <span class="divider-pipe">|</span>
-        <span class="contact-item"><a href="https://linkedin.com/in/arjun-m-babu" target="_blank" rel="noopener">linkedin.com/in/arjun-m-babu</a></span>
-        <span class="divider-pipe">|</span>
-        <span class="contact-item"><a href="https://arjun-m-babu.vercel.app" target="_blank" rel="noopener">arjun-m-babu.vercel.app</a></span>
-        <span class="divider-pipe">|</span>
-        <span class="contact-item"><a href="mailto:arjunmbabu.ds@gmail.com">arjunmbabu.ds@gmail.com</a></span>
-        <span class="divider-pipe">|</span>
-        <span class="contact-item">+91 6235689805</span>
+    <header class="doc-header">
+      <h1 class="doc-name">Arjun M Babu</h1>
+      <p class="doc-role">Data Scientist</p>
+      <div class="contact-lines">
+        <div class="contact-line">
+          <span class="contact-item">GitHub: <a href="https://github.com/AMB-007" target="_blank" rel="noopener noreferrer">https://github.com/AMB-007</a></span>
+          <span class="sep">|</span>
+          <span class="contact-item">LinkedIn: <a href="https://www.linkedin.com/in/arjun-m-babu/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/arjun-m-babu/</a></span>
+          <span class="sep sep-trailing">|</span>
+        </div>
+        <div class="contact-line">
+          <span class="contact-item">Email: <a href="mailto:arjunmbabu.ds@gmail.com">arjunmbabu.ds@gmail.com</a></span>
+          <span class="sep">|</span>
+          <span class="contact-item">Portfolio: <a href="https://arjun-m-babu.vercel.app/" target="_blank" rel="noopener noreferrer">https://arjun-m-babu.vercel.app/</a></span>
+          <span class="sep">|</span>
+          <span class="contact-item">Phone: <a href="tel:+916235689805">6235689805</a></span>
+          <span class="sep sep-trailing">|</span>
+        </div>
+        <div class="contact-line">
+          <span class="contact-item">Location: Ernakulam, Kerala</span>
+        </div>
       </div>
     </header>
 
     <section>
-      <h2>
-        <span>Summary</span>
-        <span class="section-num">01</span>
-      </h2>
-      <p class="summary-text">
-        Computer Science and Engineering graduate (2022–2026) and Data Science Intern skilled in Python, SQL, Power BI, exploratory data analysis, and explainable machine learning. Seeking Data Scientist and Machine Learning roles to turn raw data into clear, measurable decisions.
+      <h2>Summary</h2>
+      <p>
+        Computer Science Engineering graduate skilled in Python, SQL, Data Analytics, and Machine Learning. Experienced in data preprocessing, EDA, statistical analysis, and predictive modeling. Hands-on experience with Machine Learning, Deep Learning, and Generative AI projects. Seeking entry-level opportunities in Data Analytics, Data Science, or Machine Learning.
       </p>
     </section>
 
     <section>
-      <h2>
-        <span>Technical Skills</span>
-        <span class="section-num">02</span>
-      </h2>
-      <div class="skills-block">
-        <div><strong>Programming &amp; Data:</strong> Python, SQL, Pandas, NumPy</div>
-        <div><strong>Machine Learning:</strong> Scikit-learn, XGBoost, LightGBM, CatBoost, Random Forest, CNNs, SHAP, Model Evaluation</div>
-        <div><strong>Visualization &amp; BI:</strong> Power BI, DAX, Power Query, Matplotlib, Seaborn</div>
-        <div><strong>Tools &amp; Databases:</strong> Git, GitHub, MySQL, AWS basics, Flask (model serving)</div>
-        <div><strong>Supporting Stack:</strong> HTML, CSS, JavaScript (used for interactive project dashboards &amp; reporting UIs)</div>
+      <h2>Skills</h2>
+      <div class="skills-list">
+        <div><strong>Programming:</strong> Python, SQL</div>
+        <div><strong>Data Analysis:</strong> Pandas, NumPy, EDA, Data Cleaning, Statistical Analysis, Data Visualization</div>
+        <div><strong>Machine Learning:</strong> Scikit-learn, Regression, Classification, Random Forest, XGBoost, K-Means, Model Evaluation</div>
+        <div><strong>Deep Learning &amp; AI:</strong> CNN, NLP, Computer Vision, Generative AI, LLMs, RAG, Prompt Engineering</div>
+        <div><strong>AI Development:</strong> LangChain, REST APIs, JSON</div>
+        <div><strong>Tools &amp; Platforms:</strong> MySQL, Git, GitHub, AWS, OpenCV</div>
+        <div><strong>Soft Skills:</strong> Problem-Solving, Analytical Thinking, Critical Thinking, Communication Skills, Time Management, Decision-Making</div>
       </div>
     </section>
 
     <section>
-      <h2>
-        <span>Selected Projects</span>
-        <span class="section-num">03</span>
-      </h2>
-
+      <h2>Experience</h2>
       <div class="entry">
-        <div class="entry-header">
-          <span>Personalized Career Recommendation System</span>
-          <a href="https://github.com/AMB-007/Personalized-Career-Recommendation-System-Using-Machine-Learning" target="_blank" rel="noopener" class="title-link">GitHub Repo</a>
+        <div class="entry-row">
+          <span class="entry-title">Data Science Intern &ndash; Luminar Technolab, Kochi, Kerala</span>
+          <span class="entry-right">2026 June &ndash; 2027 January</span>
         </div>
-        <ul class="bullet-list">
-          <li>Engineered a 72-feature predictive guidance pipeline with a weighted soft-voting ensemble (XGBoost, CatBoost, LightGBM, Random Forest) achieving 90.6% test accuracy and 96.4% top-3 accuracy across 25+ career clusters.</li>
-          <li>Applied SHAP TreeExplainer to attribute feature weights per prediction and deployed inference via Flask backed by a normalized 19-table MySQL database.</li>
-          <li><span class="tech-inline">Stack:</span> Python, XGBoost, LightGBM, CatBoost, SHAP, Flask (model serving), MySQL.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-header">
-          <span>Rock Identification Studio (CNN)</span>
-          <a href="https://github.com/AMB-007/Rock-Identification-Mini-Project-" target="_blank" rel="noopener" class="title-link">GitHub Repo</a>
-        </div>
-        <ul class="bullet-list">
-          <li>Built a Convolutional Neural Network classifying 13 geological rock classes from 64&times;64 normalized RGB specimen images, reaching 90.4% test accuracy and 94.8% sample classification confidence.</li>
-          <li>Deployed specimen image preprocessing and softmax probability scoring behind lightweight Flask inference endpoints.</li>
-          <li><span class="tech-inline">Stack:</span> Python, TensorFlow, CNN, NumPy, OpenCV, Flask (model serving).</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-header">
-          <span>WebShield — Security Telemetry &amp; Threat ML</span>
-          <a href="https://github.com/AMB-007/WEBSHIELD" target="_blank" rel="noopener" class="title-link">GitHub Repo</a>
-        </div>
-        <ul class="bullet-list">
-          <li>Developed a security telemetry classification dashboard that parses Nmap scans, Burp Suite feeds, and HTTP authentication logs into 4 automated severity tiers using a Random Forest classifier (95.2% test accuracy).</li>
-          <li>Built heuristic feature extractors for failed login velocity, payload lengths, and SQL injection patterns.</li>
-          <li><span class="tech-inline">Stack:</span> Python, Scikit-learn, Random Forest, Pandas, NumPy, Flask (model serving).</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-header">
-          <span>Relational Assessment Engine &amp; Database Schema</span>
-          <a href="https://github.com/AMB-007/Quiz-App" target="_blank" rel="noopener" class="title-link">GitHub Repo</a>
-        </div>
-        <ul class="bullet-list">
-          <li>Designed a relational MySQL assessment schema and server-side score aggregation service supporting timed attempts, role-based access, and historical accuracy tracking.</li>
-          <li><span class="tech-inline">Stack:</span> Python, Flask, MySQL, SQLAlchemy.</li>
+        <ul class="resume-bullets">
+          <li>Develop Python programming and SQL skills, including database operations, queries, joins, and subqueries for effective data handling.</li>
+          <li>Perform data cleaning, preprocessing, Exploratory Data Analysis (EDA), statistical analysis, and visualization using Pandas, NumPy, Matplotlib, and Seaborn.</li>
+          <li>Implement supervised and unsupervised machine learning algorithms, along with Deep Learning concepts such as ANN, CNN, RNN, LSTM, and Computer Vision using OpenCV and YOLO.</li>
+          <li>Explore Generative AI, LLMs, Prompt Engineering, LangChain, chatbot development, and AWS fundamentals through practical exercises and end-to-end ML projects.</li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>
-        <span>Experience, Training &amp; Education</span>
-        <span class="section-num">04</span>
-      </h2>
+      <h2>Projects</h2>
 
       <div class="entry">
-        <div class="entry-header">
-          <span>Data Science Intern &bull; Luminar Technolab</span>
-          <span class="date">2026 &mdash; Present &bull; 6 Months</span>
+        <div class="entry-row">
+          <span class="entry-title">Human Procrastination and Task Completion</span>
+          <span class="entry-right">
+            <a href="https://github.com/AMB-007/Human-Procrastination-and-Task-Completion" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </span>
         </div>
-        <div class="entry-sub">6-month Python Data Science, ML-AI &amp; Power BI internship spanning SQL querying, Pandas/NumPy EDA, supervised ML ensembles, deep learning, and Power BI DAX dashboards.</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-header">
-          <span>B.Tech. in Computer Science and Engineering &bull; Toc H Institute of Science and Technology</span>
-          <span class="date">2022 &ndash; 2026 (Completed)</span>
-        </div>
-        <div class="entry-sub">Kerala, India. Coursework in Data Structures, Algorithms, Relational Databases (MySQL), Operating Systems, and Applied Machine Learning.</div>
+        <ul class="resume-bullets">
+          <li>Built an ML system predicting task completion and procrastination from behavioral, cognitive, and sleep indicators.</li>
+          <li>Trained and compared Random Forest, Decision Tree, Naive Bayes, and KNN classifiers with data cleaning, encoding, and scaling.</li>
+          <li>Deployed the models in a Streamlit web app with interactive EDA charts.</li>
+          <li><span class="tech-label">Technologies:</span> Python, Scikit-learn, Pandas, NumPy, Streamlit, Plotly, Joblib.</li>
+        </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-header">
-          <span>Front End Web Development — 60 Hours Training Program &bull; Aesthetix Edu-Tech</span>
-          <span class="date">2025</span>
+        <div class="entry-row">
+          <span class="entry-title">Personalized Career Recommendation System</span>
+          <span class="entry-right">
+            <a href="https://github.com/AMB-007/Personalized-Career-Recommendation-System-Using-Machine-Learning" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </span>
         </div>
-        <div class="entry-sub">Completed 60-hour intensive training covering HTML5, CSS3, JavaScript, and responsive interface architecture.</div>
+        <ul class="resume-bullets">
+          <li>Built an ML-powered career guidance platform that recommends personalized career paths from student interests, aptitude, and academic profiles.</li>
+          <li>Engineered a preprocessing and modeling pipeline comparing XGBoost and LightGBM classifiers with SHAP explainability.</li>
+          <li>Integrated the trained inference pipeline into a Flask REST web application backed by a MySQL database.</li>
+          <li><span class="tech-label">Technologies:</span> Python, XGBoost, LightGBM, Scikit-learn, SHAP, Flask, MySQL.</li>
+        </ul>
       </div>
+    </section>
 
+    <section>
+      <h2>Education</h2>
       <div class="entry">
-        <div class="entry-header">
-          <span>Flutter Internship Program &bull; Genzee Technologies</span>
-          <span class="date">2024</span>
+        <div class="entry-row">
+          <span class="entry-title">B.Tech. in Computer Science and Engineering</span>
+          <span class="entry-right">2022 &ndash; 2026</span>
         </div>
-        <div class="entry-sub">Built structured mobile client views and integrated REST data endpoints.</div>
+        <div class="entry-sub">Toc H Institute of Science and Technology, Arakkunnam, Ernakulam, Kerala, India</div>
       </div>
+    </section>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span>SquadSkills Industry Leadership Training Program &bull; GooseBerry Media</span>
-          <span class="date">2024</span>
-        </div>
-        <div class="entry-sub">Collaborative problem solving, engineering workflow planning, and technical leadership workshop.</div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-header">
-          <span>National Service Scheme (NSS) Volunteer &bull; Toc H Institute Unit</span>
-          <span class="date">2022 &ndash; Present</span>
-        </div>
-        <div class="entry-sub">Coordinated community health camps, environmental initiatives, and public awareness campaigns.</div>
-      </div>
-
-      <div class="entry" style="margin-top: 8px;">
-        <div class="entry-sub" style="font-size: 12px; color: var(--text-muted);">
-          Prior Schooling: Higher Secondary (Class XII, 2020–2022) &bull; Secondary (Class X, Bappuji English Medium School, 2020) &bull; Kerala, India.
-        </div>
-      </div>
+    <section>
+      <h2>Certifications</h2>
+      <ul class="resume-bullets" style="margin-top: 2px;">
+        <li>
+          <div class="entry-row">
+            <span><strong style="font-weight:700; color:#000;">Front End Web Development &ndash; 60 Hours Training Program</strong> &ndash; Aesthetix Edu-Tech</span>
+            <span class="entry-right">2025</span>
+          </div>
+        </li>
+      </ul>
     </section>
   </main>
 
