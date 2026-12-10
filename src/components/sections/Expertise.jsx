@@ -21,7 +21,7 @@ export function Expertise() {
             </h2>
             <p className="text-sm sm:text-[15px] text-[#666666] leading-relaxed max-w-md">
               What Arjun builds across Machine Learning, Deep Learning, Computer
-              Vision, and Generative AI workflows at Luminar Technolab.
+              Vision, and SQL/Flask model serving at Luminar Technolab.
             </p>
           </div>
 

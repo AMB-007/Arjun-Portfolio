@@ -62,7 +62,7 @@ export function About() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Briefcase className="w-3.5 h-3.5 text-[#111111] shrink-0" />
-                <span>Luminar Technolab (Intern)</span>
+                <span>Luminar Technolab (Intern · June 2026 – Present)</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <GraduationCap className="w-3.5 h-3.5 text-[#111111] shrink-0" />

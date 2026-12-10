@@ -20,7 +20,7 @@ export function Hero() {
             </h1>
 
             <p className="font-display text-xl sm:text-3xl lg:text-[2rem] font-bold tracking-[-0.02em] text-white/95">
-              Data Scientist
+              {PERSONAL_INFO.shortRole}
             </p>
 
             <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl font-medium">

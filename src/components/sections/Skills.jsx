@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { SKILL_GROUPS } from "@/data/portfolioData";
+import { SKILL_GROUPS, LEARNING_SKILLS } from "@/data/portfolioData";
 
 export function Skills() {
   const [activeSkill, setActiveSkill] = useState({
@@ -113,6 +113,14 @@ export function Skills() {
             );
           })}
         </div>
+
+        {/* Muted Learning Line for skills not yet backed by a repo project */}
+        {LEARNING_SKILLS?.length > 0 && (
+          <p className="mt-6 text-xs font-mono text-[#737373] leading-relaxed">
+            <span className="font-semibold text-[#525252]">Learning:</span>{" "}
+            {LEARNING_SKILLS.join(" · ")}
+          </p>
+        )}
       </div>
     </section>
   );
