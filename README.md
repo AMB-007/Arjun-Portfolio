@@ -1,6 +1,6 @@
-# Arjun M Babu — Data Scientist & Machine Learning Portfolio
+# Arjun M Babu — Data Science & Machine Learning Portfolio
 
-**Data Scientist | Machine Learning & Analytics**
+**Data Science & Machine Learning | Seeking Data Analyst and Data Scientist Roles**
 
 Personal portfolio built with **React, Vite, Tailwind CSS v4, and Three.js**, pairing editorial typography and an Ivory Stone / Midnight Slate palette with real project metrics, inline SVG data visualizations, and printable CV support.
 
