@@ -1,10 +1,19 @@
 import React, { useState } from "react";
-import { ArrowRight, Check, Copy, ArrowUp } from "lucide-react";
+import { ArrowRight, Check, Copy, ArrowUp, MessageSquare, Send } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import { copyToClipboard } from "@/utils/helpers";
 
 export function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+    _gotcha: "",
+  });
+  const [errors, setErrors] = useState({});
+  const [feedback, setFeedback] = useState(null);
 
   const handleCopyEmail = () => {
     copyToClipboard(PERSONAL_INFO.email).catch(() => {});
@@ -16,6 +25,36 @@ export function Contact() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const validate = () => {
+    const errs = {};
+    if (!formData.name.trim()) errs.name = "Please enter your name.";
+    if (!formData.email.trim() || !/\S+@\S+\.\S+/.test(formData.email)) {
+      errs.email = "Please enter a valid email.";
+    }
+    if (!formData.message.trim()) errs.message = "Please enter a short message.";
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (formData._gotcha) return;
+    if (!validate()) {
+      setFeedback({ type: "error", text: "Please fill out all required fields." });
+      return;
+    }
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
+    setFeedback({
+      type: "success",
+      text: `Opening your email client to send to ${PERSONAL_INFO.email}.`,
+    });
+    setFormData({ name: "", email: "", message: "", _gotcha: "" });
+  };
+
   const actionRows = [
     {
       prefix: "Email · ",
@@ -23,12 +62,6 @@ export function Contact() {
       href: `mailto:${PERSONAL_INFO.email}`,
       external: false,
       hasCopy: true,
-    },
-    {
-      prefix: "Phone · ",
-      label: PERSONAL_INFO.phone,
-      href: `tel:+91${PERSONAL_INFO.rawPhone}`,
-      external: false,
     },
     {
       label: "LinkedIn",
@@ -125,7 +158,123 @@ export function Contact() {
                 )}
               </div>
             ))}
+
+            {/* Toggle Contact Form Button */}
+            <button
+              type="button"
+              onClick={() => setFormOpen((prev) => !prev)}
+              aria-expanded={formOpen}
+              className="w-full flex items-center justify-between rounded-xl bg-[#111111] hover:bg-black text-white px-3.5 sm:px-5 py-3 sm:py-3.5 text-[13px] sm:text-sm font-semibold transition-colors cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2">
+                <MessageSquare className="w-4 h-4" />
+                <span>{formOpen ? "Hide contact form" : "Send a message"}</span>
+              </span>
+              <ArrowRight
+                className={`w-4 h-4 transition-transform ${
+                  formOpen ? "rotate-90" : ""
+                }`}
+              />
+            </button>
           </div>
+
+          {/* Collapsible Contact Form */}
+          {formOpen && (
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="mt-4 pt-4 border-t border-white/20 space-y-3 animate-editorial-fade"
+            >
+              <input
+                type="text"
+                name="_gotcha"
+                value={formData._gotcha}
+                onChange={(e) => setFormData({ ...formData, _gotcha: e.target.value })}
+                className="hidden"
+                tabIndex="-1"
+                autoComplete="off"
+              />
+
+              {feedback && (
+                <p
+                  role="status"
+                  className="text-xs font-medium px-3 py-2 rounded-lg bg-black/25 text-white"
+                >
+                  {feedback.text}
+                </p>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label htmlFor="contact-name" className="sr-only">
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    placeholder="Your name *"
+                    value={formData.name}
+                    onChange={(e) => {
+                      setFormData({ ...formData, name: e.target.value });
+                      if (errors.name) setErrors({ ...errors, name: undefined });
+                    }}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/20 border border-white/25 text-xs sm:text-sm text-white placeholder-white/70 focus:outline-none focus:border-white"
+                  />
+                  {errors.name && (
+                    <p className="mt-1 text-[11px] text-white/95">{errors.name}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="contact-email" className="sr-only">
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    placeholder="Your email *"
+                    value={formData.email}
+                    onChange={(e) => {
+                      setFormData({ ...formData, email: e.target.value });
+                      if (errors.email) setErrors({ ...errors, email: undefined });
+                    }}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/20 border border-white/25 text-xs sm:text-sm text-white placeholder-white/70 focus:outline-none focus:border-white"
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-[11px] text-white/95">{errors.email}</p>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="contact-message" className="sr-only">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows="3"
+                  placeholder="Role details or message *"
+                  value={formData.message}
+                  onChange={(e) => {
+                    setFormData({ ...formData, message: e.target.value });
+                    if (errors.message) setErrors({ ...errors, message: undefined });
+                  }}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/20 border border-white/25 text-xs sm:text-sm text-white placeholder-white/70 focus:outline-none focus:border-white"
+                />
+                {errors.message && (
+                  <p className="mt-1 text-[11px] text-white/95">{errors.message}</p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-neutral-100 text-[#111111] py-2.5 px-4 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>Send via email</span>
+              </button>
+            </form>
+          )}
         </div>
 
         {/* Massive Lowercase "arjun" Display Wordmark */}
