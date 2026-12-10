@@ -4,40 +4,38 @@ export const PERSONAL_INFO = {
   name: "Arjun M Babu",
   brandMark: "Arjun.",
   footerWordmark: "arjun",
-  role: "Computer Science Engineer | Data Scientist | Machine Learning, Deep Learning & Generative AI | Python · SQL",
-  shortRole: "Data Scientist",
-  statusChip: "Data Science Intern · Luminar Technolab (June 2026 – Jan 2027)",
+  role: "Computer Science Engineer | Data Science & Machine Learning | Python · SQL · Analytics",
+  shortRole: "Data Science & Machine Learning",
+  statusChip: "Data Science Intern · Luminar Technolab (June 2026 – Present)",
   headlineLead: "A little",
   headlineEmphasis: "about me",
   supportingSentence:
-    "Computer Science Engineering graduate skilled in Python, SQL, Data Analytics, Machine Learning, Deep Learning, and Generative AI projects. Seeking entry-level roles in Data Analytics, Data Science, or Machine Learning.",
+    "Computer Science Engineering graduate skilled in Python, SQL, Data Analytics, Machine Learning, and Deep Learning. Seeking Data Analyst and Data Scientist roles.",
   aboutParagraphs: [
-    "Computer Science Engineering graduate (Toc H Institute, 2022–2026) and Data Science Intern at Luminar Technolab experienced in data preprocessing, EDA, statistical analysis, and predictive modeling.",
-    "Hands-on experience across supervised and unsupervised Machine Learning, Deep Learning (ANN, CNN, RNN, LSTM, OpenCV, YOLO), and Generative AI (LLMs, RAG, LangChain, Prompt Engineering).",
+    "Computer Science Engineering graduate (Toc H Institute, 2022–2026) and Data Science Intern at Luminar Technolab (June 2026 – Present) experienced in data preprocessing, EDA, statistical analysis, and predictive modeling.",
+    "Hands-on experience across supervised and unsupervised Machine Learning, Deep Learning (ANN, CNN, OpenCV), and explainable inference deployed via Streamlit and Flask.",
   ],
   siteUrl: "https://arjun-m-babu.vercel.app/",
   github: "https://github.com/AMB-007",
   githubUsername: "AMB-007",
   linkedin: "https://www.linkedin.com/in/arjun-m-babu/",
   email: "arjunmbabu.ds@gmail.com",
-  phone: "+91 6235689805",
-  rawPhone: "6235689805",
   location: "Ernakulam, Kerala",
   availableFor:
-    "Seeking entry-level opportunities in Data Analytics, Data Science, or Machine Learning.",
+    "Seeking Data Analyst and Data Scientist roles, collaborations and interesting problems.",
   resumePath: "/resume.html",
 };
 
-// 5 core skills from the updated resume displayed on one crisp row in About
+// 5 verified core skills displayed on one crisp row in About
 export const HERO_PILLS = [
   { name: "Python", color: "#3776AB" },
   { name: "SQL", color: "#DF1B24" },
+  { name: "Pandas", color: "#10B981" },
   { name: "Scikit-learn", color: "#F97316" },
   { name: "Deep Learning", color: "#8B5CF6" },
-  { name: "GenAI & LLMs", color: "#10B981" },
 ];
 
-// 4 connected uniform white Expertise cards matching the updated resume
+// 4 connected uniform white Expertise cards backed by repo projects
 export const EXPERTISE_CARDS = [
   {
     number: "01",
@@ -51,15 +49,15 @@ export const EXPERTISE_CARDS = [
     number: "02",
     title: "Deep Learning & Vision",
     description:
-      "Neural architectures (ANN, CNN, RNN, LSTM) and practical Computer Vision pipelines built with OpenCV and YOLO.",
+      "Convolutional neural classifiers (Rock CNN 94.8% confidence) and Computer Vision pipelines using OpenCV, Haar cascades & OCR.",
     highlighted: false,
     iconType: "none",
   },
   {
     number: "03",
-    title: "Generative AI & LLM Apps",
+    title: "Explainability & NLP",
     description:
-      "Prompt Engineering, Retrieval-Augmented Generation (RAG), LangChain workflows, chatbot development, and REST APIs.",
+      "Local SHAP TreeExplainer attribution in career guidance ensembles alongside NLTK, TF-IDF, and classification pipelines.",
     highlighted: false,
     iconType: "none",
   },
@@ -67,23 +65,23 @@ export const EXPERTISE_CARDS = [
     number: "04",
     title: "Python, SQL & Deployment",
     description:
-      "Relational SQL queries, joins & subqueries, MySQL schemas, interactive Streamlit & Flask web apps, and AWS fundamentals.",
+      "Relational SQL queries, joins & subqueries, MySQL schemas, interactive Streamlit & Flask apps, and AWS fundamentals.",
     highlighted: false,
     iconType: "terminal",
   },
 ];
 
-// Core Technical Stack matching all technical categories on the updated resume
+// Core Technical Stack matching project-backed skills in the repository
 export const SKILL_GROUPS = [
   {
     id: "programming-data",
     title: "Programming & Data Analysis",
     skills: [
-      { name: "Python", usedIn: "Procrastination Predictor, Career Recommendation, CV & GenAI labs" },
-      { name: "SQL", usedIn: "Career Recommendation (MySQL), Luminar SQL joins & subqueries" },
+      { name: "Python", usedIn: "Procrastination Predictor, Career Recommendation, Rock CNN & WebShield" },
+      { name: "SQL", usedIn: "Career Recommendation (MySQL), Assessment Engine & SQL practice repo" },
       { name: "Pandas", usedIn: "615k+ record cleaning & EDA in Procrastination Predictor" },
       { name: "NumPy", usedIn: "Numerical feature engineering & tensor normalization across ML repos" },
-      { name: "EDA & Cleaning", usedIn: "Statistical profiling, missing-value imputation & correlation audits" },
+      { name: "EDA & Cleaning", usedIn: "EDA Suite (10+ real-world tasks) & Procrastination Predictor" },
       { name: "Data Visualization", usedIn: "Plotly interactive charts, Matplotlib & Seaborn analytical plots" },
     ],
   },
@@ -91,56 +89,63 @@ export const SKILL_GROUPS = [
     id: "machine-learning",
     title: "Machine Learning",
     skills: [
-      { name: "Scikit-learn", usedIn: "Procrastination Predictor & Career Recommendation classifiers" },
+      { name: "Scikit-learn", usedIn: "Procrastination Predictor, WebShield & Career Recommendation" },
       { name: "XGBoost", usedIn: "Career Recommendation Ensemble & classification benchmarking" },
+      { name: "LightGBM", usedIn: "Career Recommendation gradient boosting comparison" },
       { name: "Random Forest", usedIn: "Procrastination Predictor (86.93%) & WebShield severity triage" },
-      { name: "Classification & Regression", usedIn: "Supervised ML workflows & ML/NLP repository" },
-      { name: "K-Means", usedIn: "Unsupervised clustering & customer/pattern segmentation labs" },
-      { name: "Model Evaluation", usedIn: "Stratified splits, F1-score, ROC/confusion metrics & SHAP" },
+      { name: "K-Means & NLP", usedIn: "ML & NLP repository (K-Means clustering, NLTK & TF-IDF)" },
+      { name: "Model Evaluation & SHAP", usedIn: "Stratified splits, F1-score, confusion metrics & TreeExplainer" },
     ],
   },
   {
-    id: "deep-learning-ai",
-    title: "Deep Learning & Generative AI",
+    id: "deep-learning-vision",
+    title: "Deep Learning & Computer Vision",
     skills: [
-      { name: "CNN & Computer Vision", usedIn: "Rock Identification CNN, OpenCV Haar cascades & YOLO" },
-      { name: "NLP", usedIn: "Text preprocessing, OCR parsing & language modeling tasks" },
-      { name: "Generative AI & LLMs", usedIn: "LLM-powered chatbot workflows & applied GenAI builds" },
-      { name: "RAG", usedIn: "Retrieval-Augmented Generation pipelines & knowledge grounding" },
-      { name: "Prompt Engineering", usedIn: "Structured prompt design & task-specific LLM steering" },
-      { name: "LangChain", usedIn: "Chaining LLM prompts, retrieval & conversational workflows" },
+      { name: "CNN", usedIn: "Rock Identification Studio 13-class geological image classifier" },
+      { name: "TensorFlow", usedIn: "Rock Identification CNN training & softmax inference" },
+      { name: "OpenCV", usedIn: "Deep Learning & CV Lab (Haar cascade detection & thresholding)" },
+      { name: "Tesseract OCR", usedIn: "Deep Learning & CV Lab text/resume OCR parsing pipelines" },
     ],
   },
   {
     id: "tools-platforms",
-    title: "AI Dev, Tools & Platforms",
+    title: "Databases, Serving & Tools",
     skills: [
       { name: "MySQL", usedIn: "Career Recommendation Flask backend & Assessment Engine schema" },
-      { name: "REST APIs & JSON", usedIn: "Flask model serving endpoints & structured API payloads" },
-      { name: "OpenCV", usedIn: "Deep Learning & Computer Vision notebook pipelines" },
+      { name: "Streamlit & Plotly", usedIn: "Procrastination & Task Completion 4-tab ML dashboard" },
+      { name: "Flask & REST APIs", usedIn: "Career Recommendation, Rock CNN & WebShield model serving" },
       { name: "Git & GitHub", usedIn: "Version control & open-source hosting (@AMB-007)" },
-      { name: "AWS", usedIn: "Cloud fundamentals & deployment workflows at Luminar Technolab" },
+      { name: "AWS basics", usedIn: "Cloud fundamentals at Luminar Technolab internship" },
     ],
   },
 ];
 
-// Updated timeline matching exact Experience, Education & Certifications on the new resume
+// Muted Learning line for skills not yet demonstrated by a shipped repo project
+export const LEARNING_SKILLS = [
+  "Generative AI",
+  "LLMs",
+  "RAG",
+  "LangChain",
+  "Prompt Engineering",
+];
+
+// Updated timeline matching exact Experience, Education & Certifications with "June 2026 – Present"
 export const EXPERIENCE_TIMELINE = [
   {
     id: "ds-intern",
     title: "Data Science Intern",
     organization: "Luminar Technolab, Kochi, Kerala",
-    period: "2026 June – 2027 January",
-    status: "Internship",
+    period: "June 2026 – Present",
+    status: "Ongoing",
     type: "Internship",
     highlighted: false,
     summary:
-      "Hands-on Data Science internship covering Python, SQL, EDA, supervised & unsupervised ML, Deep Learning (ANN, CNN, RNN, LSTM, OpenCV, YOLO), Generative AI, LLMs, LangChain, and AWS fundamentals.",
+      "Ongoing Data Science internship applying Python, SQL, data cleaning, EDA, statistical analysis, supervised & unsupervised Machine Learning, Deep Learning (ANN, CNN, RNN, LSTM), Computer Vision (OpenCV, YOLO), and AWS fundamentals.",
     details: [
       "Develop Python programming and SQL skills, including database operations, queries, joins, and subqueries for effective data handling.",
       "Perform data cleaning, preprocessing, Exploratory Data Analysis (EDA), statistical analysis, and visualization using Pandas, NumPy, Matplotlib, and Seaborn.",
       "Implement supervised and unsupervised machine learning algorithms, along with Deep Learning concepts such as ANN, CNN, RNN, LSTM, and Computer Vision using OpenCV and YOLO.",
-      "Explore Generative AI, LLMs, Prompt Engineering, LangChain, chatbot development, and AWS fundamentals through practical exercises and end-to-end ML projects.",
+      "Apply end-to-end model workflows and AWS fundamentals through practical exercises and applied ML projects.",
     ],
   },
   {
@@ -166,9 +171,9 @@ export const EXPERIENCE_TIMELINE = [
     type: "Certification",
     highlighted: false,
     summary:
-      "Completed 60-hour intensive certification covering HTML5, CSS3, JavaScript, and responsive web interface architecture.",
+      "Completed 60-hour intensive certification covering HTML5, CSS3, JavaScript, and responsive interface architecture.",
     details: [
-      "Built responsive UIs and interactive web components supporting ML dashboards and full-stack apps.",
+      "Built responsive UIs and interactive client components supporting data dashboards and web applications.",
     ],
   },
 ];
@@ -181,6 +186,7 @@ export default {
   heroPills: HERO_PILLS,
   expertiseCards: EXPERTISE_CARDS,
   skillGroups: SKILL_GROUPS,
+  learningSkills: LEARNING_SKILLS,
   timeline: EXPERIENCE_TIMELINE,
   projects: PROJECTS,
 };

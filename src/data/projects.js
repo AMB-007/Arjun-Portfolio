@@ -2,7 +2,7 @@
  * projects.js
  * Verified portfolio projects ordered with the updated resume's flagship projects first:
  * 01 Human Procrastination and Task Completion, 02 Personalized Career Recommendation System,
- * followed by verified CV, Security ML, Deep Learning, EDA, and Full-Stack builds on github.com/AMB-007.
+ * followed by verified CV, Security ML, Deep Learning, EDA, and Flask/SQL builds on github.com/AMB-007.
  */
 
 export const PROJECTS_DATA = [
